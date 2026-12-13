@@ -1,0 +1,29 @@
+@model NGO.Models.GalleryItem
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit gallery image";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Gallery</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Edit gallery image</h1>
+    <p class="lead">Update the title, caption or linked programme.</p>
+</div>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="form-shell">
+    <div asp-validation-summary="ModelOnly"></div>
+    <partial name="_GalleryForm" model="Model" />
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check2"></i> Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

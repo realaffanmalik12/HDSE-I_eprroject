@@ -1,0 +1,59 @@
+@model IEnumerable<NGO.Models.Program>
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Our programmes";
+    var programs = Model.ToList();
+    var isAdmin = User.IsInRole("Admin");
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">On the calendar</p>
+    <h1>Our programmes</h1>
+    <p class="lead">Education, health care and inclusion activities run by the Give-AID NGO network.</p>
+</div>
+
+<div class="page-toolbar">
+    <div></div>
+    <div class="toolbar-actions">
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add programme</a>
+        }
+    </div>
+</div>
+
+@if (TempData["StatusMessage"] is string message)
+{
+    <div class="alert alert-info" role="status"><i class="bi bi-info-circle me-2"></i>@message</div>
+}
+
+@if (!programs.Any())
+{
+    <div class="empty-state"><i class="bi bi-calendar-event d-block icon-lg mb-2"></i>There are no programmes to display right now.</div>
+}
+else
+{
+    <div class="program-grid">
+        @foreach (var item in programs)
+        {
+            <article class="program-card">
+                <div class="program-top">
+                    <div class="date-chip">
+                        <span class="date-day">@item.ScheduleDate.ToLocalTime().ToString("dd")</span>
+                        <span class="date-month">@item.ScheduleDate.ToLocalTime().ToString("MMM")</span>
+                    </div>
+                    <span class="chip">@item.Category</span>
+                </div>
+                <h2 class="program-title">@item.Title</h2>
+                <p class="program-meta"><strong>@item.Ngo.Name</strong><br />@item.Location</p>
+                <div class="table-actions" style="justify-content:flex-start;margin-top:auto;">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i> Details</a>
+                    @if (isAdmin)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil-square"></i> Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3"></i> Delete</a>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+}

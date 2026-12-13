@@ -1,0 +1,161 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admin dashboard";
+    var donations = ViewBag.Donations as IEnumerable<NGO.Models.Donation> ?? [];
+    var recentMembers = ViewBag.RecentMembers as IEnumerable<NGO.Data.ApplicationUser> ?? [];
+    var openQueries = ViewBag.OpenQueries as IEnumerable<NGO.Models.ContactQuery> ?? [];
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Admin</p>
+    <h1>Dashboard</h1>
+    <p class="lead">Manage the Give-AID network, content and member activity from one place.</p>
+</div>
+
+<div class="stat-grid">
+    <a class="stat-card" asp-action="Members">
+        <span class="stat-label">Registered members</span>
+        <strong class="stat-value">@ViewBag.MemberCount</strong>
+        <span class="stat-link">View members</span>
+    </a>
+    <a class="stat-card" asp-controller="Ngo" asp-action="Index">
+        <span class="stat-label">NGOs</span>
+        <strong class="stat-value">@ViewBag.NgoCount</strong>
+        <span class="stat-link">Manage NGOs</span>
+    </a>
+    <a class="stat-card" asp-controller="Program" asp-action="Index">
+        <span class="stat-label">Programmes</span>
+        <strong class="stat-value">@ViewBag.ProgramCount</strong>
+        <span class="stat-link">Manage programmes</span>
+    </a>
+    <a class="stat-card" asp-controller="Contact" asp-action="AdminIndex">
+        <span class="stat-label">Open queries</span>
+        <strong class="stat-value">@ViewBag.OpenQueryCount</strong>
+        <span class="stat-link">Reply to queries</span>
+    </a>
+    <a class="stat-card" asp-action="Donations">
+        <span class="stat-label">Donations</span>
+        <strong class="stat-value">@ViewBag.DonationCount</strong>
+        <span class="stat-link">View pledges</span>
+    </a>
+    <a class="stat-card" asp-action="Invitations">
+        <span class="stat-label">Invitations</span>
+        <strong class="stat-value">@ViewBag.InvitationCount</strong>
+        <span class="stat-link">@ViewBag.JoinedInvitationCount joined · See who invited whom</span>
+    </a>
+</div>
+
+<div class="quick-links">
+    <a asp-controller="DonationCause" asp-action="Index" class="btn btn-outline-success btn-sm"><i class="bi bi-heart"></i> Donation causes</a>
+    <a asp-controller="Partner" asp-action="Index" class="btn btn-outline-success btn-sm"><i class="bi bi-briefcase"></i> Partners</a>
+    <a asp-controller="Gallery" asp-action="Index" class="btn btn-outline-success btn-sm"><i class="bi bi-images"></i> Gallery</a>
+    <a asp-action="Invitations" class="btn btn-outline-success btn-sm"><i class="bi bi-person-plus"></i> Invitations</a>
+    <a asp-action="Pages" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-text"></i> Page content</a>
+    <a asp-controller="Contact" asp-action="AdminIndex" class="btn btn-outline-success btn-sm"><i class="bi bi-chat-left-text"></i> Queries</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="section-head mb-2">
+            <div>
+                <p class="eyebrow">Community</p>
+                <h2 class="h4 mb-0">Newest members</h2>
+            </div>
+            <a asp-action="Members" class="link-arrow">All members</a>
+        </div>
+        <div class="list-panel">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Member</th><th>Profession</th><th>Joined</th></tr></thead>
+                    <tbody>
+                    @foreach (var member in recentMembers)
+                    {
+                        <tr>
+                            <td>
+                                <span class="cell-title">@(string.IsNullOrWhiteSpace(member.FullName) ? "Unnamed member" : member.FullName)</span>
+                                <span class="cell-sub">@member.Email</span>
+                            </td>
+                            <td>@(string.IsNullOrWhiteSpace(member.Profession) ? "—" : member.Profession)</td>
+                            <td>@member.CreatedAt.ToLocalTime().ToString("d MMM")</td>
+                        </tr>
+                    }
+                    @if (!recentMembers.Any())
+                    {
+                        <tr><td colspan="3" class="text-center text-muted py-4">No members yet.</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="section-head mb-2">
+            <div>
+                <p class="eyebrow">Needs attention</p>
+                <h2 class="h4 mb-0">Open queries</h2>
+            </div>
+            <a asp-controller="Contact" asp-action="AdminIndex" class="link-arrow">All queries</a>
+        </div>
+        <div class="list-panel">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Subject</th><th>From</th><th>Raised</th><th class="text-end"></th></tr></thead>
+                    <tbody>
+                    @foreach (var query in openQueries)
+                    {
+                        <tr>
+                            <td><span class="cell-title">@query.Subject</span></td>
+                            <td>@query.SenderName</td>
+                            <td>@query.CreatedAt.ToLocalTime().ToString("d MMM")</td>
+                            <td class="text-end">
+                                <a asp-controller="Contact" asp-action="Reply" asp-route-id="@query.Id" class="btn btn-sm btn-outline-secondary">Reply</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!openQueries.Any())
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-4">No open queries. Nice work.</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section aria-labelledby="recent-donations-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Latest activity</p>
+            <h2 id="recent-donations-heading">Recent donations</h2>
+            <p class="section-note">Each donation used the demo card form; no real payment was collected.</p>
+        </div>
+        <a asp-action="Donations" class="link-arrow">Full report</a>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>Date</th><th>Donor</th><th>Cause</th><th>Amount</th><th>Reference</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in donations)
+                {
+                    <tr>
+                        <td>@item.DonatedAt.ToLocalTime().ToString("g")</td>
+                        <td>@item.DonorName</td>
+                        <td>@(item.DonationCause?.Name ?? "Unknown cause")</td>
+                        <td>@item.Amount.ToString("C")</td>
+                        <td><code>@item.TransactionReference</code></td>
+                    </tr>
+                }
+                @if (!donations.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">No donations recorded yet.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

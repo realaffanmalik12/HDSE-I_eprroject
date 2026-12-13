@@ -1,0 +1,260 @@
+@{
+    ViewData["Title"] = "Home";
+    var causes = ViewBag.Causes as IEnumerable<NGO.Models.DonationCause> ?? [];
+    var programs = ViewBag.Programs as IEnumerable<NGO.Models.Program> ?? [];
+    var partners = ViewBag.Partners as IEnumerable<NGO.Models.Partner> ?? [];
+    var ngos = ViewBag.Ngos as IEnumerable<NGO.Models.Ngo> ?? [];
+    var gallery = ViewBag.Gallery as IEnumerable<NGO.Models.GalleryItem> ?? [];
+    var causeCount = ViewBag.CauseCount as int? ?? causes.Count();
+    var programCount = ViewBag.ProgramCount as int? ?? programs.Count();
+    var ngoCount = ViewBag.NgoCount as int? ?? ngos.Count();
+    var isAdmin = User.IsInRole("Admin");
+    var isMember = User.IsInRole("User") && !isAdmin;
+
+    string Initials(string name) => string.Concat(name
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(word => char.ToUpperInvariant(word[0])));
+}
+
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow eyebrow-light">Give hope. Create change.</p>
+        <h1>Small acts.<br />Lasting change.</h1>
+        <p class="hero-lead">
+            Give-AID connects generous people with NGOs running welfare programmes for children,
+            families, people with disabilities, women, youth and older people.
+        </p>
+        <div class="hero-actions">
+            @if (isAdmin)
+            {
+                <a asp-controller="DonationCause" asp-action="Index" class="btn btn-accent btn-lg">Manage causes</a>
+                <a asp-controller="Admin" asp-action="Index" class="btn btn-ghost-light btn-lg">Admin dashboard</a>
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="Donate" class="btn btn-accent btn-lg">Donate now</a>
+                <a asp-controller="Program" asp-action="Index" class="btn btn-ghost-light btn-lg">Explore programmes</a>
+            }
+        </div>
+        <p class="hero-note">@(isAdmin ? "Donation pages and receipts are reserved for member accounts." : "Demo checkout with validated card details. No real payment is taken.")</p>
+    </div>
+
+    <aside class="hero-panel" aria-label="Give-AID at a glance">
+        <p class="hero-panel-label">The network at a glance</p>
+        <dl class="hero-stats">
+            <div>
+                <dt>Partner NGOs</dt>
+                <dd>@ngoCount</dd>
+            </div>
+            <div>
+                <dt>Ways to give</dt>
+                <dd>@causeCount</dd>
+            </div>
+            <div>
+                <dt>Upcoming programmes</dt>
+                <dd>@programCount</dd>
+            </div>
+        </dl>
+        <p class="hero-panel-foot">Every donation is tied to a cause and recorded on your account, with a receipt for your records.</p>
+    </aside>
+</section>
+
+<section class="home-section" aria-labelledby="causes-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Where help goes</p>
+            <h2 id="causes-heading">Choose a cause</h2>
+        </div>
+        <a asp-controller="DonationCause" asp-action="Index" class="link-arrow">All causes</a>
+    </div>
+
+    @if (causes.Any())
+    {
+        var causeIndex = 0;
+        <div class="cause-grid">
+            @foreach (var cause in causes)
+            {
+                causeIndex++;
+                <a class="cause-card" asp-controller="DonationCause" asp-action="Details" asp-route-id="@cause.Id">
+                    <span class="cause-num">@causeIndex.ToString("00")</span>
+                    <span class="cause-name">@cause.Name</span>
+                    <span class="cause-link">@(isAdmin ? "View cause" : "Support this cause")</span>
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">No active causes right now. Please check back soon.</div>
+    }
+</section>
+
+<section class="section-surface" aria-labelledby="programmes-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">On the calendar</p>
+            <h2 id="programmes-heading">Upcoming programmes</h2>
+            <p class="section-note">Education, health care and support for privileged children, delivered by partner NGOs.</p>
+        </div>
+        <a asp-controller="Program" asp-action="Index" class="link-arrow">All programmes</a>
+    </div>
+
+    @if (programs.Any())
+    {
+        <div class="program-grid">
+            @foreach (var program in programs)
+            {
+                <article class="program-card">
+                    <div class="program-top">
+                        <div class="date-chip">
+                            <span class="date-day">@program.ScheduleDate.ToLocalTime().ToString("dd")</span>
+                            <span class="date-month">@program.ScheduleDate.ToLocalTime().ToString("MMM")</span>
+                        </div>
+                        <span class="chip">@program.Category</span>
+                    </div>
+                    <h3 class="program-title"><a asp-controller="Program" asp-action="Details" asp-route-id="@program.Id" class="text-decoration-none text-reset">@program.Title</a></h3>
+                    <p class="program-meta"><strong>@program.Ngo.Name</strong><br />@program.Location</p>
+                    <a asp-controller="Program" asp-action="Details" asp-route-id="@program.Id" class="link-arrow">Programme details</a>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">There are no upcoming programmes to display right now.</div>
+    }
+</section>
+
+<section class="home-section" aria-labelledby="how-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-heading">Giving, made simple</h2>
+        </div>
+    </div>
+    <div class="steps">
+        <div class="step">
+            <span class="step-num">01</span>
+            <h3>Choose a cause</h3>
+            <p>Pick the cause that matters to you — children, education, disability support, women, youth or older people.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">02</span>
+            <h3>Give with confidence</h3>
+            <p>Register, enter an amount and complete the demo card form. The card details are validated before the donation is recorded.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">03</span>
+            <h3>See the difference</h3>
+            <p>Your donations and receipts stay in your account, and you can register interest in upcoming programmes.</p>
+        </div>
+    </div>
+</section>
+
+@if (ngos.Any())
+{
+    <section class="home-section" aria-labelledby="ngos-heading">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">On the ground</p>
+                <h2 id="ngos-heading">Our NGO network</h2>
+            </div>
+            <a asp-controller="Ngo" asp-action="Index" class="link-arrow">All NGOs</a>
+        </div>
+        <div class="ngo-grid">
+            @foreach (var ngo in ngos)
+            {
+                <a class="ngo-card" asp-controller="Ngo" asp-action="Details" asp-route-id="@ngo.Id">
+                    <span class="ngo-mark" aria-hidden="true">@Initials(ngo.Name)</span>
+                    <span>
+                        <span class="ngo-name">@ngo.Name</span>
+                        <span class="ngo-focus">@ngo.FocusArea</span>
+                        <span class="ngo-desc">@ngo.Description</span>
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+@if (partners.Any())
+{
+    <section class="home-section" aria-labelledby="partners-heading">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Stronger together</p>
+                <h2 id="partners-heading">Our partners</h2>
+            </div>
+            <a asp-controller="Partner" asp-action="Index" class="link-arrow">All partners</a>
+        </div>
+        <div class="partner-grid">
+            @foreach (var partner in partners)
+            {
+                <a class="partner-card" asp-controller="Partner" asp-action="Details" asp-route-id="@partner.Id">
+                    <span class="partner-mark" aria-hidden="true">@Initials(partner.CompanyName)</span>
+                    <span>
+                        <span class="partner-name">@partner.CompanyName</span>
+                        <span class="partner-note">@(string.IsNullOrWhiteSpace(partner.ContributionSummary) ? "Supporting community programmes." : partner.ContributionSummary)</span>
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+@if (gallery.Any())
+{
+    <section class="home-section" aria-labelledby="gallery-heading">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">From the field</p>
+                <h2 id="gallery-heading">Life in the network</h2>
+            </div>
+            <a asp-controller="Gallery" asp-action="Index" class="link-arrow">View gallery</a>
+        </div>
+        <div class="gallery-strip">
+            @foreach (var item in gallery)
+            {
+                <a class="gallery-tile" asp-controller="Gallery" asp-action="Index">
+                    <img src="@item.ImageUrl" alt="@item.Title" loading="lazy" />
+                    <span>@item.Title</span>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+<section class="cta-band">
+    @if (isAdmin)
+    {
+        <div>
+            <p class="eyebrow">Admin workspace</p>
+            <h2>Keep the causes and programmes ready for giving.</h2>
+            <p>Manage causes, review programmes and answer member queries from the admin dashboard.</p>
+        </div>
+        <div class="cta-actions">
+            <a asp-controller="DonationCause" asp-action="Index" class="btn btn-accent">Manage causes</a>
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-ghost-light">Admin dashboard</a>
+        </div>
+    }
+    else
+    {
+        <div>
+            <p class="eyebrow">Ready when you are</p>
+            <h2>Your next donation can start something lasting.</h2>
+            <p>Choose a cause, give any amount, and keep the receipt in your account.</p>
+        </div>
+        <div class="cta-actions">
+            <a asp-controller="Home" asp-action="Donate" class="btn btn-accent">Donate now</a>
+            @if (!isMember)
+            {
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-ghost-light">Create an account</a>
+            }
+            else
+            {
+                <a asp-controller="Friend" asp-action="Invite" class="btn btn-ghost-light">Invite a friend</a>
+            }
+        </div>
+    }
+</section>

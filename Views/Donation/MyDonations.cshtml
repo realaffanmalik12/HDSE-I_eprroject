@@ -1,0 +1,53 @@
+@model IEnumerable<NGO.Models.Donation>
+@{
+    ViewData["Title"] = "My donations";
+    var donations = Model.ToList();
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Your account</p>
+    <h1>My donations</h1>
+    <p class="lead">Every demo card donation you have made, with its receipt and reference.</p>
+</div>
+
+<div class="page-toolbar">
+    <div></div>
+    <div class="toolbar-actions">
+        <a asp-controller="Home" asp-action="Donate" class="btn btn-success"><i class="bi bi-heart"></i> Donate again</a>
+    </div>
+</div>
+
+@if (!donations.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-receipt d-block icon-lg mb-2"></i>
+        You have not made any donations yet.
+        <div class="mt-3"><a asp-controller="Home" asp-action="Donate" class="btn btn-success btn-sm">Make your first donation</a></div>
+    </div>
+}
+else
+{
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Date</th><th>Cause</th><th>Amount</th><th>Card</th><th>Status</th><th class="text-end">Receipt</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in donations)
+                {
+                    <tr>
+                        <td>@item.DonatedAt.ToLocalTime().ToString("g")</td>
+                        <td>@(item.DonationCause?.Name ?? "Unknown cause")</td>
+                        <td><strong>@item.Amount.ToString("C")</strong></td>
+                        <td>@(item.CardBrand ?? "Card") •••• @item.CardLast4</td>
+                        <td><span class="badge text-bg-success">Recorded</span></td>
+                        <td class="text-end">
+                            <a asp-action="Receipt" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary"><i class="bi bi-receipt"></i> View</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

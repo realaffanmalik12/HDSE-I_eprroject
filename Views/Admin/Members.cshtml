@@ -1,0 +1,52 @@
+@model IEnumerable<NGO.Data.ApplicationUser>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Registered members";
+    var members = Model.ToList();
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Members</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin · @members.Count registered</p>
+    <h1>Registered members</h1>
+    <p class="lead">The people supporting Give-AID causes and programmes.</p>
+</div>
+
+@if (!members.Any())
+{
+    <div class="empty-state"><i class="bi bi-people d-block icon-lg mb-2"></i>No members have registered yet.</div>
+}
+else
+{
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Member</th><th>Profession</th><th>Organisation</th><th>City</th><th>Joined</th><th class="text-end">Contact</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var member in members)
+                {
+                    <tr>
+                        <td>
+                            <span class="cell-title">@(string.IsNullOrWhiteSpace(member.FullName) ? "Unnamed member" : member.FullName)</span>
+                            <span class="cell-sub">@member.Email</span>
+                        </td>
+                        <td>@(string.IsNullOrWhiteSpace(member.Profession) ? "—" : member.Profession)</td>
+                        <td>@(string.IsNullOrWhiteSpace(member.Organization) ? "—" : member.Organization)</td>
+                        <td>@(string.IsNullOrWhiteSpace(member.City) ? "—" : member.City)</td>
+                        <td>@member.CreatedAt.ToLocalTime().ToString("d")</td>
+                        <td class="text-end">
+                            <a href="mailto:@member.Email" class="btn btn-sm btn-outline-secondary"><i class="bi bi-envelope"></i> Email</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

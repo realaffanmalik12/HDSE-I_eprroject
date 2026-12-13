@@ -1,0 +1,103 @@
+@model NGO.Models.Ngo
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit NGO";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Our NGOs</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Edit @Model.Name</h1>
+    <p class="lead">Keep the organisation profile and contact details up to date.</p>
+</div>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="form-shell form-shell-wide">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-building"></i> Organisation</h2>
+        <div class="form-grid">
+            <div>
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="FocusArea" class="form-label"></label>
+                <input asp-for="FocusArea" class="form-control" />
+                <span asp-validation-for="FocusArea" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-image"></i> Photo</h2>
+        @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+        {
+            <div class="media-preview">
+                <img src="@Model.ImagePath" alt="Current photo for @Model.Name" />
+                <div>
+                    <span class="preview-label">Current photo</span>
+                    <span class="preview-caption">Upload a new image below to replace it.</span>
+                </div>
+            </div>
+        }
+        <label for="imageFile" class="form-label">Replace photo (optional)</label>
+        <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" />
+        <span class="text-danger">@Html.ValidationMessage("imageFile")</span>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-telephone"></i> Contact details</h2>
+        <div class="form-grid">
+            <div class="span-2">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="ContactPhone" class="form-label"></label>
+                <input asp-for="ContactPhone" class="form-control" />
+                <span asp-validation-for="ContactPhone" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="ContactEmail" class="form-label"></label>
+                <input asp-for="ContactEmail" class="form-control" />
+                <span asp-validation-for="ContactEmail" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="WebsiteUrl" class="form-label"></label>
+                <input asp-for="WebsiteUrl" class="form-control" />
+                <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <div class="form-check-card">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" role="switch" />
+                        <label asp-for="IsActive" class="form-check-label">Active and visible to the public</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check2"></i> Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">View public page</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

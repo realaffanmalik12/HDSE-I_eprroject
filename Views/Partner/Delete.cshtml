@@ -1,0 +1,31 @@
+@model NGO.Models.Partner
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete partner";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Our partners</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Delete</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="confirm-panel">
+    <span class="confirm-icon"><i class="bi bi-exclamation-triangle"></i></span>
+    <h1>Delete @Model.CompanyName?</h1>
+    <p class="text-muted">This removes the partner and its logo from the public site. This cannot be undone.</p>
+
+    <dl class="detail-list">
+        <div><dt>Partner</dt><dd>@Model.CompanyName</dd></div>
+        <div><dt>Contribution</dt><dd>@(Model.ContributionSummary ?? "Not provided")</dd></div>
+        <div><dt>Featured</dt><dd>@(Model.IsFeatured ? "Yes" : "No")</dd></div>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions" style="margin-top:0;padding-top:0;border-top:0;">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i> Delete partner</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Keep partner</a>
+    </form>
+</div>

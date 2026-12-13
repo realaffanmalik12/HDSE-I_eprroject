@@ -1,0 +1,47 @@
+@model NGO.Models.ContactQuery
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Reply to query";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="AdminIndex">Queries</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Reply</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin · member query</p>
+    <h1>Reply to @Model.SenderName</h1>
+    <p class="lead">Your reply is saved here for the member to read under My queries. No email is sent from this page.</p>
+</div>
+
+<article class="query-panel">
+    <div class="query-meta">
+        <span><i class="bi bi-person me-1"></i>@Model.SenderName</span>
+        <span><i class="bi bi-envelope me-1"></i>Account email: @Model.Email</span>
+        <span><i class="bi bi-clock me-1"></i>@Model.CreatedAt.ToLocalTime().ToString("f")</span>
+        <span class="badge @(Model.IsResolved ? "text-bg-success" : "text-bg-warning")">@(Model.IsResolved ? "Resolved" : "Open")</span>
+    </div>
+    <h2 class="h5 mt-3 mb-2">@Model.Subject</h2>
+    <p class="query-message">@Model.Message</p>
+</article>
+
+<form asp-action="Reply" asp-route-id="@Model.Id" method="post" class="form-shell">
+    <div asp-validation-summary="ModelOnly"></div>
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-reply"></i> Your reply</h2>
+        <label for="adminReply" class="form-label">Admin reply</label>
+        <textarea id="adminReply" name="adminReply" maxlength="2500" rows="7" class="form-control" placeholder="Write a clear, helpful answer…">@Model.AdminReply</textarea>
+        <div class="form-text">The member sees this reply under My queries.</div>
+        <div class="form-check-card mt-3">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="isResolved" name="isResolved" value="true" checked="@Model.IsResolved" role="switch" />
+                <label class="form-check-label" for="isResolved">Mark this query as resolved</label>
+            </div>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check2"></i> Save reply</button>
+        <a asp-action="AdminIndex" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to queries</a>
+    </div>
+</form>

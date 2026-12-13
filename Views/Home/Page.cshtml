@@ -1,0 +1,42 @@
+@model NGO.Models.SitePage
+@{
+    ViewData["Title"] = Model.Title;
+    var isAboutSection = ViewBag.IsAboutSection is true;
+    var showContactCta = ViewBag.ShowContactCta is true;
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+            @if (isAboutSection)
+            {
+                <li class="breadcrumb-item"><a asp-action="About">About us</a></li>
+            }
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">@(isAboutSection ? "About us" : "Give-AID")</p>
+    <h1>@Model.Title</h1>
+    @if (!string.IsNullOrWhiteSpace(Model.Summary))
+    {
+        <p class="lead">@Model.Summary</p>
+    }
+</div>
+
+<div class="prose-wrap">
+    <div class="prose content-body">@Model.Body</div>
+</div>
+
+@if (showContactCta)
+{
+    <section class="cta-band mt-5">
+        <div>
+            <p class="eyebrow">Still need help?</p>
+            <h2>Send your question to the Give-AID administrator.</h2>
+            <p>We aim to reply to every query, and your answer stays in your account.</p>
+        </div>
+        <div class="cta-actions">
+            <a asp-controller="Contact" asp-action="Create" class="btn btn-accent">Ask a question</a>
+        </div>
+    </section>
+}

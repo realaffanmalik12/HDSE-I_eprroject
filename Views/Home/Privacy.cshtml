@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Privacy policy";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Privacy policy</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Your data</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">How Give-AID collects, uses and protects the information you share on this website.</p>
+</div>
+
+<div class="prose-wrap">
+    <div class="prose">
+        <p class="text-muted small">Last updated: @DateTime.UtcNow.ToString("MMMM yyyy")</p>
+
+        <h2>Information we collect</h2>
+        <p>When you register, we store your full name, email address, profession, organisation, address and city. When you donate, we record the amount, the cause, your name, your email address, a transaction reference, the card brand and the last four digits of the card. When you raise a query or register interest in a programme, we store the message, the programme and the reply from the administrator. When you invite a friend, we store that friend's email address and your personal note.</p>
+
+        <h2>What we never store</h2>
+        <p>Card numbers, expiry dates and security codes are used only to validate the demo payment form. They are never saved, logged or sent anywhere. Payments on this site are a demonstration and no real money is transferred.</p>
+
+        <h2>How we use your information</h2>
+        <p>We use your details to create and secure your account, record and show your donations, deliver invitations you send, show your programme interest to the administrator, and answer your queries. We do not sell your information or use it for advertising.</p>
+
+        <h2>Cookies</h2>
+        <p>We use a single sign-in cookie to keep you logged in and an anti-forgery cookie to protect forms. We do not use advertising or tracking cookies.</p>
+
+        <h2>Who can see your information</h2>
+        <p>You can see your own account details, donations and queries. Site administrators can see all accounts, donations, queries and programme interest so they can manage the network. Invitation emails are delivered through our email provider, which only receives the recipient address and message.</p>
+
+        <h2>Your choices</h2>
+        <p>You can change your email address and password, download a copy of your personal data or delete your account from <a asp-area="Identity" asp-page="/Account/Manage/Index">Account settings</a>. To correct other registration details, <a asp-controller="Contact" asp-action="Create">raise a query</a> and an administrator will assist you.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>We may update this page when the website changes. The date at the top shows the latest version.</p>
+
+        <p>Questions about this policy? Use our <a asp-action="ContactUs">Contact Us</a> page or <a asp-controller="Contact" asp-action="Create">raise a query</a>.</p>
+    </div>
+</div>

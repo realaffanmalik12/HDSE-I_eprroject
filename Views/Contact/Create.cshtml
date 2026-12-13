@@ -1,0 +1,47 @@
+@model NGO.Models.ContactQuery
+@{
+    ViewData["Title"] = "Send a query";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="ContactUs">Contact us</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Send a query</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">We are here to help</p>
+    <h1>Send us a query</h1>
+    <p class="lead">The administrator answers here in the site. Your reply appears under My queries — no email is sent.</p>
+</div>
+
+<div class="alert alert-light border d-flex align-items-center gap-2" role="note">
+    <i class="bi bi-person-check"></i>
+    <span>Signed in as <strong>@Model.SenderName</strong></span>
+</div>
+
+<form asp-action="Create" method="post" class="form-shell">
+    <div asp-validation-summary="ModelOnly"></div>
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-chat-left-text"></i> Your question</h2>
+        <div class="form-grid">
+            <div class="span-2">
+                <label asp-for="Subject" class="form-label"></label>
+                <input asp-for="Subject" class="form-control" placeholder="A short subject" />
+                <span asp-validation-for="Subject" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="Message" class="form-label"></label>
+                <textarea asp-for="Message" rows="6" class="form-control" placeholder="Write your question here…"></textarea>
+                <span asp-validation-for="Message" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> Send query</button>
+        <a asp-controller="Contact" asp-action="MyQueries" class="btn btn-outline-secondary">My queries</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

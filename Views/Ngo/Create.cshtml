@@ -1,0 +1,92 @@
+@model NGO.Models.Ngo
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add NGO";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Our NGOs</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Add NGO</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Add an NGO</h1>
+    <p class="lead">Register a community organisation so you can assign programmes and show its profile to donors.</p>
+</div>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="form-shell form-shell-wide">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-building"></i> Organisation</h2>
+        <div class="form-grid">
+            <div>
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Organisation name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="FocusArea" class="form-label"></label>
+                <input asp-for="FocusArea" class="form-control" placeholder="Education, health care, …" />
+                <span asp-validation-for="FocusArea" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="4" class="form-control" placeholder="What does this NGO do in the community?"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-image"></i> Photo</h2>
+        <label for="imageFile" class="form-label">NGO photo (optional)</label>
+        <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" />
+        <span class="text-danger">@Html.ValidationMessage("imageFile")</span>
+        <div class="form-note"><i class="bi bi-info-circle"></i> JPG, PNG, GIF or WEBP up to 5 MB.</div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-telephone"></i> Contact details</h2>
+        <div class="form-grid">
+            <div class="span-2">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" placeholder="Street, area, city" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="ContactPhone" class="form-label"></label>
+                <input asp-for="ContactPhone" class="form-control" placeholder="+1 …" />
+                <span asp-validation-for="ContactPhone" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="ContactEmail" class="form-label"></label>
+                <input asp-for="ContactEmail" class="form-control" placeholder="hello@organisation.org" />
+                <span asp-validation-for="ContactEmail" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="WebsiteUrl" class="form-label"></label>
+                <input asp-for="WebsiteUrl" class="form-control" placeholder="https://" />
+                <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <div class="form-check-card">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" role="switch" />
+                        <label asp-for="IsActive" class="form-check-label">Active and visible to the public</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add NGO</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

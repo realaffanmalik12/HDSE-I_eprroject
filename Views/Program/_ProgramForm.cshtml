@@ -1,0 +1,53 @@
+@model NGO.Models.Program
+<div class="form-section">
+    <h2 class="form-section-title"><i class="bi bi-calendar-event"></i> Programme details</h2>
+    <div class="form-grid">
+        <div class="span-2">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" placeholder="e.g. Back to School Support" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Category" class="form-label">Category</label>
+            <select asp-for="Category" class="form-select">
+                <option value="">Select a category</option>
+                @foreach (var category in NGO.Models.ProgramCategories.All)
+                {
+                    <option value="@category">@category</option>
+                }
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" class="form-select">
+                <option>Upcoming</option>
+                <option>Ongoing</option>
+                <option>Completed</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="ScheduleDate" class="form-label"></label>
+            <input asp-for="ScheduleDate" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" class="form-control" />
+            <span asp-validation-for="ScheduleDate" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="NgoId" class="form-label">NGO</label>
+            <select asp-for="NgoId" asp-items="ViewBag.NgoId" class="form-select">
+                <option value="">Select an NGO</option>
+            </select>
+            <span asp-validation-for="NgoId" class="text-danger"></span>
+        </div>
+        <div class="span-2">
+            <label asp-for="Location" class="form-label"></label>
+            <input asp-for="Location" class="form-control" placeholder="Venue or area" />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+        <div class="span-2">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" rows="5" class="form-control" placeholder="What happens during this programme?"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+    </div>
+</div>

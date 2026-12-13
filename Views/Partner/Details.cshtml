@@ -1,0 +1,28 @@
+@model NGO.Models.Partner
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = Model.CompanyName;
+}
+<div class="container py-4">
+    <p class="text-uppercase text-success fw-semibold mb-2">Community partner</p>
+    <h1 class="h2 mb-4">@Model.CompanyName</h1>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+            @if (!string.IsNullOrWhiteSpace(Model.LogoUrl) && Model.LogoUrl.StartsWith("/assets/", StringComparison.Ordinal))
+            {
+                <img src="@Model.LogoUrl" alt="@Model.CompanyName logo" class="img-fluid rounded-3 p-4 bg-light" style="max-height:240px;object-fit:contain" />
+            }
+        </div>
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm"><div class="card-body p-4">
+                <h2 class="h5">How they help</h2>
+                <p class="text-muted">@(string.IsNullOrWhiteSpace(Model.ContributionSummary) ? "Our partner supports community programs." : Model.ContributionSummary)</p>
+                @if (!string.IsNullOrWhiteSpace(Model.WebsiteUrl)) { <a href="@Model.WebsiteUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success"><i class="bi bi-box-arrow-up-right"></i> Visit partner website</a> }
+            </div></div>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        @if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success"><i class="bi bi-pencil-square"></i> Edit partner</a> }
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to partners</a>
+    </div>
+</div>

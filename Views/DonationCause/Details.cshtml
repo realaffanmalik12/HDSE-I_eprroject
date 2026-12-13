@@ -1,0 +1,36 @@
+@model NGO.Models.DonationCause
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = Model.Name;
+}
+<div class="container py-4">
+    <p class="text-uppercase text-success fw-semibold mb-2">Donation cause</p>
+    <h1 class="h2 mb-4">@Model.Name</h1>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            @if (!string.IsNullOrWhiteSpace(Model.ImagePath) && Model.ImagePath.StartsWith("/assets/", StringComparison.Ordinal))
+            {
+                <img src="@Model.ImagePath" alt="@Model.Name" class="img-fluid rounded-3 mb-4" style="max-height:360px;object-fit:cover" />
+            }
+            <p class="text-muted">@Model.Description</p>
+        </div>
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm"><div class="card-body p-4">
+                <h2 class="h5">Help support this cause</h2>
+                @if (Model.SuggestedAmount.HasValue) { <p>Suggested pledge: <strong>@Model.SuggestedAmount.Value.ToString("C")</strong></p> }
+                @if (User.IsInRole("Admin"))
+                {
+                    <p class="text-muted mb-0">Donations are made by member accounts.</p>
+                }
+                else
+                {
+                    <a asp-controller="Home" asp-action="Donate" asp-route-causeId="@Model.Id" class="btn btn-success"><i class="bi bi-heart"></i> Donate to this cause</a>
+                }
+            </div></div>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        @if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success"><i class="bi bi-pencil-square"></i> Edit cause</a> }
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to causes</a>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="text-center mb-4">
+                <p class="display-4 fw-bold text-success mb-2">@(Model.StatusCode ?? 500)</p>
+                <h1 class="h3 mb-0">@Model.Title</h1>
+            </div>
+
+            <div class="alert alert-light border" role="alert">
+                <p class="mb-2"><strong>Why:</strong> @Model.Why</p>
+                <p class="mb-0"><strong>What to do:</strong> @Model.Fix</p>
+            </div>
+
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a class="btn btn-success" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house"></i> Back to home
+                </a>
+                <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
+                    <i class="bi bi-arrow-left"></i> Go back
+                </button>
+            </div>
+
+            @if (Model.ShowRequestId)
+            {
+                <p class="small text-muted text-center mt-4 mb-0">
+                    Reference: <code>@Model.RequestId</code>
+                </p>
+            }
+        </div>
+    </div>
+</div>

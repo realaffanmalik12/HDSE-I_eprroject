@@ -1,0 +1,30 @@
+@model NGO.Models.Program
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit programme";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Programmes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Edit “@Model.Title”</h1>
+    <p class="lead">Update the schedule, venue or category for this programme.</p>
+</div>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="form-shell form-shell-wide">
+    <div asp-validation-summary="ModelOnly"></div>
+    <partial name="_ProgramForm" model="Model" />
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check2"></i> Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">View programme</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

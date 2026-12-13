@@ -1,0 +1,58 @@
+@model IEnumerable<NGO.Models.ContactQuery>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Manage queries";
+    var queries = Model.ToList();
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Queries</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Member queries</h1>
+    <p class="lead">Read and answer questions from members. The reply appears in the member's account — no email is sent.</p>
+</div>
+
+@if (TempData["StatusMessage"] is string message)
+{
+    <div class="alert alert-success" role="status"><i class="bi bi-check-circle me-2"></i>@message</div>
+}
+
+@if (!queries.Any())
+{
+    <div class="empty-state"><i class="bi bi-inbox d-block icon-lg mb-2"></i>There are no contact queries yet.</div>
+}
+else
+{
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Member</th><th>Subject</th><th>Received</th><th>Status</th><th class="text-end">Action</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in queries)
+                {
+                    <tr>
+                        <td>
+                            <span class="cell-title">@item.SenderName</span>
+                            <span class="cell-sub">@item.Email</span>
+                        </td>
+                        <td>@item.Subject</td>
+                        <td>@item.CreatedAt.ToLocalTime().ToString("d")</td>
+                        <td><span class="badge @(item.IsResolved ? "text-bg-success" : "text-bg-warning")">@(item.IsResolved ? "Resolved" : "Open")</span></td>
+                        <td class="text-end">
+                            <a asp-action="Reply" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-reply"></i> View / reply
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

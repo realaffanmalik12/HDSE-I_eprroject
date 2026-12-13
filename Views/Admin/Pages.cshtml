@@ -1,0 +1,50 @@
+@model IEnumerable<NGO.Models.SitePage>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Page content";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Page content</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Page content</h1>
+    <p class="lead">Edit the About us sections, Help Centre, Contact Us and Donate page.</p>
+</div>
+
+@if (TempData["StatusMessage"] is string message)
+{
+    <div class="alert alert-success" role="status"><i class="bi bi-check-circle me-2"></i>@message</div>
+}
+
+<div class="list-panel">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>Page</th><th>In About menu</th><th>Order</th><th>Updated</th><th class="text-end">Action</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <span class="cell-title">@item.Title</span>
+                        <span class="cell-sub">/about/@item.Slug</span>
+                    </td>
+                    <td><span class="badge @(item.ShowInAboutMenu ? "text-bg-success" : "text-bg-light")">@(item.ShowInAboutMenu ? "Yes" : "No")</span></td>
+                    <td>@item.SortOrder</td>
+                    <td>@item.UpdatedAt.ToLocalTime().ToString("g")</td>
+                    <td class="text-end">
+                        <div class="table-actions">
+                            <a asp-action="EditPage" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil-square"></i> Edit</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

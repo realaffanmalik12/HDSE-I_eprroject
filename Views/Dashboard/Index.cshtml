@@ -1,0 +1,274 @@
+@model NGO.Models.MemberDashboardViewModel
+@{
+    ViewData["Title"] = "My dashboard";
+    var member = Model.Member;
+    var firstName = string.IsNullOrWhiteSpace(member.FullName)
+        ? "there"
+        : member.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
+    string Initials(string name) => string.Concat(name
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(word => char.ToUpperInvariant(word[0])));
+}
+
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Your dashboard</p>
+    <h1>Welcome back, @firstName</h1>
+    <p class="lead">Your giving, invitations, queries and programme interest — all in one place. Member since @member.CreatedAt.ToLocalTime().ToString("MMMM yyyy").</p>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total given</span>
+        <strong class="stat-value">@Model.TotalDonated.ToString("C")</strong>
+        <span class="stat-link">Demo payments only</span>
+    </div>
+    <a class="stat-card" asp-controller="Donation" asp-action="MyDonations">
+        <span class="stat-label">Donations</span>
+        <strong class="stat-value">@Model.Donations.Count</strong>
+        <span class="stat-link">View receipts</span>
+    </a>
+    <a class="stat-card" asp-controller="Friend" asp-action="Invite">
+        <span class="stat-label">Friends joined</span>
+        <strong class="stat-value">@Model.InvitationsJoined</strong>
+        <span class="stat-link">@Model.Invitations.Count invited in total</span>
+    </a>
+    <a class="stat-card" asp-controller="Contact" asp-action="MyQueries">
+        <span class="stat-label">Open queries</span>
+        <strong class="stat-value">@Model.OpenQueryCount</strong>
+        <span class="stat-link">See your messages</span>
+    </a>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-4">
+        <div class="card h-100 p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="ngo-mark" aria-hidden="true">@Initials(member.FullName)</span>
+                <div>
+                    <div class="cell-title">@member.FullName</div>
+                    <div class="cell-sub">@member.Email</div>
+                </div>
+            </div>
+            <dl class="row mb-0 small">
+                <dt class="col-5 text-muted fw-normal">Profession</dt>
+                <dd class="col-7">@(string.IsNullOrWhiteSpace(member.Profession) ? "—" : member.Profession)</dd>
+                <dt class="col-5 text-muted fw-normal">Organisation</dt>
+                <dd class="col-7">@(string.IsNullOrWhiteSpace(member.Organization) ? "—" : member.Organization)</dd>
+                <dt class="col-5 text-muted fw-normal">City</dt>
+                <dd class="col-7">@(string.IsNullOrWhiteSpace(member.City) ? "—" : member.City)</dd>
+                <dt class="col-5 text-muted fw-normal">Address</dt>
+                <dd class="col-7">@(string.IsNullOrWhiteSpace(member.Address) ? "—" : member.Address)</dd>
+                <dt class="col-5 text-muted fw-normal">Joined</dt>
+                <dd class="col-7">@member.CreatedAt.ToLocalTime().ToString("d MMMM yyyy")</dd>
+            </dl>
+            <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-outline-secondary btn-sm mt-3 align-self-start"><i class="bi bi-pencil"></i> Edit account details</a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="section-head mb-2">
+            <div>
+                <p class="eyebrow">Giving history</p>
+                <h2 class="h4 mb-0">Recent donations</h2>
+            </div>
+            <a asp-controller="Donation" asp-action="MyDonations" class="link-arrow">All donations</a>
+        </div>
+
+        @if (!Model.Donations.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-receipt d-block icon-lg mb-2"></i>
+                You have not made any donations yet.
+                <div class="mt-3"><a asp-controller="Home" asp-action="Donate" class="btn btn-success btn-sm">Make your first donation</a></div>
+            </div>
+        }
+        else
+        {
+            <div class="list-panel">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr><th>Date</th><th>Cause</th><th>Amount</th><th>Card</th><th class="text-end">Receipt</th></tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var donation in Model.Donations.Take(5))
+                        {
+                            <tr>
+                                <td>@donation.DonatedAt.ToLocalTime().ToString("d MMM yyyy")</td>
+                                <td>@(donation.DonationCause?.Name ?? "Unknown cause")</td>
+                                <td><strong>@donation.Amount.ToString("C")</strong></td>
+                                <td>@(donation.CardBrand ?? "Card") •••• @donation.CardLast4</td>
+                                <td class="text-end">
+                                    <a asp-controller="Donation" asp-action="Receipt" asp-route-id="@donation.Id" class="btn btn-sm btn-outline-secondary"><i class="bi bi-receipt"></i> View</a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<section aria-labelledby="dashboard-invitations-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Your network</p>
+            <h2 id="dashboard-invitations-heading">Invitations you sent</h2>
+            <p class="section-note">@Model.Invitations.Count invited · @Model.InvitationsJoined joined · @Model.InvitationsSent awaiting · @Model.InvitationsPending pending</p>
+        </div>
+        <a asp-controller="Friend" asp-action="Invite" class="link-arrow">Invite a friend</a>
+    </div>
+
+    @if (!Model.Invitations.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-envelope-paper d-block icon-lg mb-2"></i>
+            You have not invited anyone yet.
+            <div class="mt-3"><a asp-controller="Friend" asp-action="Invite" class="btn btn-success btn-sm">Send your first invitation</a></div>
+        </div>
+    }
+    else
+    {
+        <div class="list-panel">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr><th>Invited email</th><th>Status</th><th>Invited on</th><th>Account</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var invitation in Model.Invitations.Take(5))
+                    {
+                        <tr>
+                            <td><span class="cell-title">@invitation.RecipientEmail</span></td>
+                            <td>
+                                @switch (invitation.Status)
+                                {
+                                    case NGO.Models.InvitationStatus.Joined:
+                                        <span class="badge text-bg-success">Joined</span>
+                                        break;
+                                    case NGO.Models.InvitationStatus.Sent:
+                                        <span class="badge text-bg-warning">Sent</span>
+                                        break;
+                                    default:
+                                        <span class="badge text-bg-light">Pending</span>
+                                        break;
+                                }
+                            </td>
+                            <td>@invitation.SentAt.ToLocalTime().ToString("d")</td>
+                            <td>
+                                @if (invitation.Status == NGO.Models.InvitationStatus.Joined)
+                                {
+                                    <span class="cell-title">@(string.IsNullOrWhiteSpace(invitation.JoinedName) ? "Registered member" : invitation.JoinedName)</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No account yet</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</section>
+
+<div class="row g-4 mt-4 mb-5">
+    <div class="col-lg-6">
+        <div class="section-head mb-2">
+            <div>
+                <p class="eyebrow">Support</p>
+                <h2 class="h4 mb-0">Your queries</h2>
+            </div>
+            <a asp-controller="Contact" asp-action="MyQueries" class="link-arrow">All queries</a>
+        </div>
+
+        @if (!Model.Queries.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-chat-left-text d-block icon-lg mb-2"></i>
+                You have not raised a query yet.
+                <div class="mt-3"><a asp-controller="Contact" asp-action="Create" class="btn btn-success btn-sm">Contact the team</a></div>
+            </div>
+        }
+        else
+        {
+            <div class="list-panel">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr><th>Subject</th><th>Status</th><th>Raised</th></tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var query in Model.Queries)
+                        {
+                            <tr>
+                                <td><span class="cell-title">@query.Subject</span></td>
+                                <td>
+                                    <span class="badge @(query.IsResolved ? "text-bg-success" : "text-bg-warning")">@(query.IsResolved ? "Answered" : "Open")</span>
+                                </td>
+                                <td>@query.CreatedAt.ToLocalTime().ToString("d MMM")</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-6">
+        <div class="section-head mb-2">
+            <div>
+                <p class="eyebrow">Get involved</p>
+                <h2 class="h4 mb-0">Programme interest</h2>
+            </div>
+            <a asp-controller="Program" asp-action="Index" class="link-arrow">All programmes</a>
+        </div>
+
+        @if (!Model.Registrations.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-calendar-heart d-block icon-lg mb-2"></i>
+                You have not registered interest in a programme yet.
+                <div class="mt-3"><a asp-controller="Program" asp-action="Index" class="btn btn-success btn-sm">Browse programmes</a></div>
+            </div>
+        }
+        else
+        {
+            <div class="list-panel">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr><th>Programme</th><th>When</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var registration in Model.Registrations)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="cell-title">@registration.Program.Title</span>
+                                    <span class="cell-sub">@(registration.Program.Ngo?.Name ?? "Partner NGO")</span>
+                                </td>
+                                <td>@registration.Program.ScheduleDate.ToLocalTime().ToString("d MMM yyyy")</td>
+                                <td><span class="badge text-bg-success">@registration.Status</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="quick-links">
+    <a asp-controller="Home" asp-action="Donate" class="btn btn-outline-success btn-sm"><i class="bi bi-heart"></i> Donate</a>
+    <a asp-controller="Friend" asp-action="Invite" class="btn btn-outline-success btn-sm"><i class="bi bi-person-plus"></i> Invite a friend</a>
+    <a asp-controller="Contact" asp-action="Create" class="btn btn-outline-success btn-sm"><i class="bi bi-chat-left-text"></i> Raise a query</a>
+    <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-outline-success btn-sm"><i class="bi bi-gear"></i> Account settings</a>
+</div>

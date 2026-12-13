@@ -1,0 +1,90 @@
+@model IEnumerable<NGO.Models.Partner>
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Our partners";
+    var partners = Model.ToList();
+    var isAdmin = User.IsInRole("Admin");
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Stronger together</p>
+    <h1>Our partners</h1>
+    <p class="lead">The companies and funds that make community programmes possible.</p>
+</div>
+
+<div class="page-toolbar">
+    <div></div>
+    <div class="toolbar-actions">
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add partner</a>
+        }
+    </div>
+</div>
+
+@if (TempData["StatusMessage"] is string message)
+{
+    <div class="alert alert-info" role="status"><i class="bi bi-info-circle me-2"></i>@message</div>
+}
+
+@if (!partners.Any())
+{
+    <div class="empty-state"><i class="bi bi-briefcase d-block icon-lg mb-2"></i>No partners to display.</div>
+}
+else
+{
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Partner</th>
+                        <th>Contribution</th>
+                        <th>Joined</th>
+                        @if (isAdmin) { <th>Status</th> }
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in partners)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                @if (!string.IsNullOrWhiteSpace(item.LogoUrl) && item.LogoUrl.StartsWith("/assets/", StringComparison.Ordinal))
+                                {
+                                    <img src="@item.LogoUrl" alt="" class="cell-thumb" style="object-fit:contain;background:#fff;" loading="lazy" />
+                                }
+                                <a asp-action="Details" asp-route-id="@item.Id" class="cell-title">@item.CompanyName</a>
+                            </div>
+                        </td>
+                        <td>@(string.IsNullOrWhiteSpace(item.ContributionSummary) ? "—" : item.ContributionSummary)</td>
+                        <td>@item.CreatedAt.ToLocalTime().ToString("d")</td>
+                        @if (isAdmin)
+                        {
+                            <td><span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-warning")">@(item.IsActive ? "Active" : "Suspended")</span></td>
+                        }
+                        <td class="text-end">
+                            <div class="table-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i> View</a>
+                                @if (isAdmin)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil-square"></i> Edit</a>
+                                    <form asp-action="SetActive" method="post">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <input type="hidden" name="isActive" value="@(!item.IsActive)" />
+                                        <button type="submit" class="btn btn-sm @(item.IsActive ? "btn-outline-warning" : "btn-outline-success")">
+                                            <i class="bi @(item.IsActive ? "bi-pause-circle" : "bi-play-circle")"></i>
+                                            @(item.IsActive ? "Suspend" : "Restore")
+                                        </button>
+                                    </form>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3"></i> Delete</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

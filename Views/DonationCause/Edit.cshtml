@@ -1,0 +1,81 @@
+@model NGO.Models.DonationCause
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit donation cause";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Donation causes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Edit</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Edit “@Model.Name”</h1>
+    <p class="lead">Update the cause description, suggested amount or visibility.</p>
+</div>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="form-shell">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-heart"></i> Cause details</h2>
+        <div class="form-grid">
+            <div class="span-2">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="3" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="SuggestedAmount" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input asp-for="SuggestedAmount" class="form-control" min="1" step="0.01" />
+                </div>
+                <span asp-validation-for="SuggestedAmount" class="text-danger"></span>
+            </div>
+            <div class="align-end">
+                <div class="form-check-card">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" role="switch" />
+                        <label asp-for="IsActive" class="form-check-label">Show this cause to donors</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-image"></i> Cover photo</h2>
+        @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+        {
+            <div class="media-preview">
+                <img src="@Model.ImagePath" alt="Current photo for @Model.Name" />
+                <div>
+                    <span class="preview-label">Current photo</span>
+                    <span class="preview-caption">Upload a new image below to replace it.</span>
+                </div>
+            </div>
+        }
+        <label for="imageFile" class="form-label">Replace photo (optional)</label>
+        <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" />
+        <span class="text-danger">@Html.ValidationMessage("imageFile")</span>
+        <div class="form-note"><i class="bi bi-info-circle"></i> JPG, PNG, GIF or WEBP up to 5 MB.</div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check2"></i> Save changes</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">View public page</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

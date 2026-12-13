@@ -1,0 +1,80 @@
+@model IEnumerable<NGO.Models.DonationCause>
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Donation causes";
+    var causes = Model.ToList();
+    var isAdmin = User.IsInRole("Admin");
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Ways to give</p>
+    <h1>Donation causes</h1>
+    <p class="lead">Every cause is tied to a programme in the Give-AID network. Choose one to see its story.</p>
+</div>
+
+<div class="page-toolbar">
+    <div></div>
+    <div class="toolbar-actions">
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add cause</a>
+        }
+    </div>
+</div>
+
+@if (TempData["StatusMessage"] is string message)
+{
+    <div class="alert alert-info" role="status"><i class="bi bi-info-circle me-2"></i>@message</div>
+}
+
+@if (!causes.Any())
+{
+    <div class="empty-state"><i class="bi bi-heart d-block icon-lg mb-2"></i>No active donation causes are available.</div>
+}
+else
+{
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Cause</th>
+                        <th>Suggested</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in causes)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                @if (!string.IsNullOrWhiteSpace(item.ImagePath) && item.ImagePath.StartsWith("/assets/", StringComparison.Ordinal))
+                                {
+                                    <img src="@item.ImagePath" alt="" class="cell-thumb" loading="lazy" />
+                                }
+                                <span>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="cell-title">@item.Name</a>
+                                    <span class="cell-sub">@item.Description</span>
+                                </span>
+                            </div>
+                        </td>
+                        <td>@(item.SuggestedAmount?.ToString("C") ?? "Any amount")</td>
+                        <td><span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-warning")">@(item.IsActive ? "Active" : "Hidden")</span></td>
+                        <td class="text-end">
+                            <div class="table-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i> View</a>
+                                @if (isAdmin)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil-square"></i> Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3"></i> Delete</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

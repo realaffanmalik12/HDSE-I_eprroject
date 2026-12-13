@@ -1,0 +1,35 @@
+@model NGO.Models.Ngo
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = Model.Name;
+}
+<div class="container py-4">
+    <p class="text-uppercase text-success fw-semibold mb-2">Community organization</p>
+    <h1 class="h2 mb-4">@Model.Name</h1>
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath) && Model.ImagePath.StartsWith("/assets/", StringComparison.Ordinal))
+    {
+        <img src="@Model.ImagePath" alt="@Model.Name" class="img-fluid rounded-3 mb-4" style="max-height:360px;object-fit:cover" />
+    }
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <h2 class="h5">About this NGO</h2>
+            <p class="text-muted">@Model.Description</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm"><div class="card-body">
+                <h2 class="h5">Organization details</h2>
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Focus</dt><dd class="col-sm-7">@Model.FocusArea</dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.Address)) { <dt class="col-sm-5">Address</dt><dd class="col-sm-7">@Model.Address</dd> }
+                    @if (!string.IsNullOrWhiteSpace(Model.ContactPhone)) { <dt class="col-sm-5">Phone</dt><dd class="col-sm-7"><a href="tel:@Model.ContactPhone">@Model.ContactPhone</a></dd> }
+                    @if (!string.IsNullOrWhiteSpace(Model.ContactEmail)) { <dt class="col-sm-5">Email</dt><dd class="col-sm-7"><a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a></dd> }
+                    @if (!string.IsNullOrWhiteSpace(Model.WebsiteUrl)) { <dt class="col-sm-5">Website</dt><dd class="col-sm-7"><a href="@Model.WebsiteUrl" target="_blank" rel="noopener noreferrer">Visit website</a></dd> }
+                </dl>
+            </div></div>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        @if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success"><i class="bi bi-pencil-square"></i> Edit NGO</a> }
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to NGOs</a>
+    </div>
+</div>

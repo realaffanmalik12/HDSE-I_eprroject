@@ -1,0 +1,31 @@
+@model NGO.Models.Ngo
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete NGO";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Our NGOs</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Delete</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="confirm-panel">
+    <span class="confirm-icon"><i class="bi bi-exclamation-triangle"></i></span>
+    <h1>Delete @Model.Name?</h1>
+    <p class="text-muted">This cannot be undone. NGOs that still have programmes cannot be deleted — suspend them from the list instead.</p>
+
+    <dl class="detail-list">
+        <div><dt>Focus area</dt><dd>@Model.FocusArea</dd></div>
+        <div><dt>Contact</dt><dd>@(Model.ContactEmail ?? "Not provided")</dd></div>
+        <div><dt>Status</dt><dd>@(Model.IsActive ? "Active" : "Suspended")</dd></div>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions" style="margin-top:0;padding-top:0;border-top:0;">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i> Delete NGO</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Keep NGO</a>
+    </form>
+</div>

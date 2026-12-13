@@ -1,0 +1,36 @@
+@model NGO.Models.Donation
+@{
+    ViewData["Title"] = "Donation receipt";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="MyDonations">My donations</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Receipt</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card mx-auto" style="max-width: 720px;">
+    <div class="card-body p-4 p-md-5">
+        <span class="confirm-icon" style="background:#e5eee7;border-color:#cfdfd5;color:#1f5c45;"><i class="bi bi-check2-circle"></i></span>
+        <h1 class="h3 mb-2">Donation submitted</h1>
+        <p class="text-muted">Thank you, @Model.DonorName. Your donation for @(Model.DonationCause?.Name ?? "your chosen cause") has been recorded.</p>
+
+        <div class="alert alert-success"><i class="bi bi-info-circle me-2"></i>This is a demo card payment: the details were validated, but no real money was transferred.</div>
+
+        <dl class="detail-list">
+            <div><dt>Amount</dt><dd>@Model.Amount.ToString("C")</dd></div>
+            <div><dt>Cause</dt><dd>@(Model.DonationCause?.Name ?? "Unknown cause")</dd></div>
+            <div><dt>Payment card</dt><dd>@(string.IsNullOrWhiteSpace(Model.CardBrand) ? "Demo card" : Model.CardBrand) ending @Model.CardLast4</dd></div>
+            <div><dt>Contact email</dt><dd>@Model.DonorEmail</dd></div>
+            <div><dt>Reference</dt><dd><code>@Model.TransactionReference</code></dd></div>
+            <div><dt>Status</dt><dd><span class="badge text-bg-success">Submitted</span></dd></div>
+        </dl>
+
+        <div class="table-actions" style="justify-content:flex-start;">
+            <a asp-action="MyDonations" class="btn btn-success"><i class="bi bi-receipt"></i> View my donations</a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-house"></i> Back to home</a>
+        </div>
+    </div>
+</div>

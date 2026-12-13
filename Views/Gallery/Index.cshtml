@@ -1,0 +1,54 @@
+@model IEnumerable<NGO.Models.GalleryItem>
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Gallery";
+    var items = Model.ToList();
+    var isAdmin = User.IsInRole("Admin");
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">From the field</p>
+    <h1>Programme gallery</h1>
+    <p class="lead">Moments from the programmes and community days supported by Give-AID.</p>
+</div>
+
+<div class="page-toolbar">
+    <div></div>
+    <div class="toolbar-actions">
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add image</a>
+        }
+    </div>
+</div>
+
+@if (!items.Any())
+{
+    <div class="empty-state"><i class="bi bi-images d-block icon-lg mb-2"></i>The gallery is empty. Add the first programme photo.</div>
+}
+else
+{
+    <div class="gallery-grid">
+        @foreach (var item in items)
+        {
+            <article class="gallery-card">
+                @if (!string.IsNullOrWhiteSpace(item.ImageUrl) && item.ImageUrl.StartsWith("/assets/", StringComparison.Ordinal))
+                {
+                    <img src="@item.ImageUrl" alt="@item.Title" loading="lazy" />
+                }
+                <div class="gallery-body">
+                    <h2>@item.Title</h2>
+                    <p>@item.Caption</p>
+                    @if (isAdmin)
+                    {
+                        <div class="table-actions">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success"><i class="bi bi-pencil-square"></i> Edit</a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3"></i> Delete</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+}

@@ -1,0 +1,48 @@
+@model NGO.Models.GalleryItem
+<div class="form-section">
+    <h2 class="form-section-title"><i class="bi bi-image"></i> Image</h2>
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl) && Model.ImageUrl.StartsWith("/assets/", StringComparison.Ordinal))
+    {
+        <div class="media-preview">
+            <img src="@Model.ImageUrl" alt="Current gallery image" />
+            <div>
+                <span class="preview-label">Current image</span>
+                <span class="preview-caption">Leave the file field empty to keep it.</span>
+            </div>
+        </div>
+    }
+    <label for="imageFile" class="form-label">@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "Image (required)" : "Replace image (optional)")</label>
+    @if (string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" required />
+    }
+    else
+    {
+        <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" />
+    }
+    <span class="text-danger">@Html.ValidationMessage("imageFile")</span>
+    <div class="form-note"><i class="bi bi-info-circle"></i> JPG, PNG, GIF or WEBP up to 5 MB. Landscape photos look best.</div>
+</div>
+
+<div class="form-section">
+    <h2 class="form-section-title"><i class="bi bi-card-text"></i> Caption</h2>
+    <div class="form-grid">
+        <div class="span-2">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" placeholder="e.g. Back to school day" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="span-2">
+            <label asp-for="Caption" class="form-label"></label>
+            <textarea asp-for="Caption" rows="2" class="form-control" placeholder="A short description of the moment."></textarea>
+            <span asp-validation-for="Caption" class="text-danger"></span>
+        </div>
+        <div class="span-2">
+            <label asp-for="ProgramId" class="form-label"></label>
+            <select asp-for="ProgramId" asp-items="ViewBag.ProgramId" class="form-select">
+                <option value="">No related programme</option>
+            </select>
+            <span asp-validation-for="ProgramId" class="text-danger"></span>
+        </div>
+    </div>
+</div>

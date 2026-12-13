@@ -1,0 +1,31 @@
+@model NGO.Models.Program
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete programme";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Programmes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Delete</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="confirm-panel">
+    <span class="confirm-icon"><i class="bi bi-exclamation-triangle"></i></span>
+    <h1>Delete “@Model.Title”?</h1>
+    <p class="text-muted">Programmes with member registrations or gallery images cannot be deleted. Mark those as completed instead.</p>
+
+    <dl class="detail-list">
+        <div><dt>NGO</dt><dd>@Model.Ngo?.Name</dd></div>
+        <div><dt>Category</dt><dd>@Model.Category</dd></div>
+        <div><dt>Schedule</dt><dd>@Model.ScheduleDate.ToLocalTime().ToString("f")</dd></div>
+        <div><dt>Status</dt><dd>@Model.Status</dd></div>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions" style="margin-top:0;padding-top:0;border-top:0;">
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i> Delete programme</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Keep programme</a>
+    </form>
+</div>

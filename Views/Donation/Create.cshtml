@@ -1,0 +1,118 @@
+@model NGO.Models.DonationViewModel
+@{
+    ViewData["Title"] = "Donate";
+    var causes = ViewBag.Causes as IEnumerable<NGO.Models.DonationCause> ?? [];
+    var intro = ViewBag.Intro as string ?? "Your donation supports a specific cause.";
+    var year = DateTime.UtcNow.Year;
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Support a cause</p>
+    <h1>Make a donation</h1>
+    <p class="lead">@intro</p>
+</div>
+
+@if (!causes.Any())
+{
+    <div class="alert alert-warning"><i class="bi bi-exclamation-circle me-2"></i>There are no active causes to donate to right now. Please check back later.</div>
+}
+
+<form asp-action="Create" method="post" class="form-shell form-shell-wide">
+    <div asp-validation-summary="All"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-heart"></i> Your donation</h2>
+        <div class="form-grid">
+            <div>
+                <label asp-for="DonationCauseId" class="form-label">Cause</label>
+                <select asp-for="DonationCauseId" class="form-select" required>
+                    <option value="">Select a cause</option>
+                    @foreach (var cause in causes)
+                    {
+                        <option value="@cause.Id">@cause.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="DonationCauseId" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Amount" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input asp-for="Amount" type="number" min="1" max="10000000" step="0.01" class="form-control" placeholder="100.00" />
+                </div>
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="DonorName" class="form-label"></label>
+                <input asp-for="DonorName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="DonorName" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="DonorEmail" class="form-label"></label>
+                <input asp-for="DonorEmail" type="email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="DonorEmail" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-credit-card"></i> Card details</h2>
+        <div class="alert alert-info">
+            <i class="bi bi-shield-check me-2"></i>
+            Demo checkout: use <strong>4242 4242 4242 4242</strong>. Card details are validated, but only the brand and last four digits are stored. No real money is transferred.
+        </div>
+        <div class="form-grid">
+            <div class="span-2">
+                <label asp-for="Card.NameOnCard" class="form-label"></label>
+                <input asp-for="Card.NameOnCard" class="form-control" autocomplete="cc-name" placeholder="Name as printed on the card" />
+                <span asp-validation-for="Card.NameOnCard" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="Card.Number" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-credit-card-2-front"></i></span>
+                    <input asp-for="Card.Number" class="form-control" inputmode="numeric" maxlength="19" autocomplete="cc-number" placeholder="4242 4242 4242 4242" />
+                </div>
+                <span asp-validation-for="Card.Number" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-grid form-grid-3 mt-3">
+            <div>
+                <label asp-for="Card.ExpiryMonth" class="form-label">Expiry month</label>
+                <select asp-for="Card.ExpiryMonth" class="form-select">
+                    @for (var month = 1; month <= 12; month++)
+                    {
+                        <option value="@month">@month.ToString("00")</option>
+                    }
+                </select>
+                <span asp-validation-for="Card.ExpiryMonth" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Card.ExpiryYear" class="form-label">Expiry year</label>
+                <select asp-for="Card.ExpiryYear" class="form-select">
+                    @for (var option = year; option <= year + 12; option++)
+                    {
+                        <option value="@option">@option</option>
+                    }
+                </select>
+                <span asp-validation-for="Card.ExpiryYear" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Card.Cvv" class="form-label">Security code</label>
+                <input asp-for="Card.Cvv" type="password" class="form-control" inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="123" />
+                <span asp-validation-for="Card.Cvv" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-note"><i class="bi bi-lock"></i> Card details are used only to validate this demo donation. The full number and security code are never saved.</div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-success btn-lg" type="submit" disabled="@(causes.Any() ? null : "disabled")"><i class="bi bi-heart"></i> Donate now</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+<p class="text-muted small mt-3">This is a demonstration payment flow. No money is transferred.</p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

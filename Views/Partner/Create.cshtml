@@ -1,0 +1,66 @@
+@model NGO.Models.Partner
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add partner";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Our partners</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Add partner</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Add a partner</h1>
+    <p class="lead">Recognise a company or fund that supports the Give-AID network.</p>
+</div>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="form-shell">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-briefcase"></i> Partner details</h2>
+        <div class="form-grid">
+            <div class="span-2">
+                <label asp-for="CompanyName" class="form-label"></label>
+                <input asp-for="CompanyName" class="form-control" placeholder="Company or fund name" />
+                <span asp-validation-for="CompanyName" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="WebsiteUrl" class="form-label"></label>
+                <input asp-for="WebsiteUrl" class="form-control" placeholder="https://" />
+                <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="ContributionSummary" class="form-label"></label>
+                <textarea asp-for="ContributionSummary" rows="3" class="form-control" placeholder="How does this partner help?"></textarea>
+                <span asp-validation-for="ContributionSummary" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <div class="form-check-card">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsFeatured" class="form-check-input" role="switch" />
+                        <label asp-for="IsFeatured" class="form-check-label">Feature this partner on the home page</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-image"></i> Logo</h2>
+        <label for="imageFile" class="form-label">Partner logo (required)</label>
+        <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp" required />
+        <span class="text-danger">@Html.ValidationMessage("imageFile")</span>
+        <div class="form-note"><i class="bi bi-info-circle"></i> A square or wide logo works best. JPG, PNG, GIF or WEBP up to 5 MB.</div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add partner</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

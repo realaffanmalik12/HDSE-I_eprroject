@@ -1,0 +1,81 @@
+@model NGO.Models.SitePage
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit page";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Pages">Page content</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin · page content</p>
+    <h1>Edit “@Model.Title”</h1>
+    <p class="lead">Update the text shown on this page. Changes appear immediately on the public site.</p>
+</div>
+
+<form asp-action="EditPage" asp-route-id="@Model.Id" method="post" class="form-shell form-shell-wide">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-sliders"></i> Page details</h2>
+        <div class="form-grid">
+            <div>
+                <label class="form-label">Page address</label>
+                <input value="/@(Model.Slug)" class="form-control" disabled />
+                <div class="form-text">Fixed so existing links keep working.</div>
+            </div>
+            <div>
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="span-2">
+                <label asp-for="Summary" class="form-label"></label>
+                <textarea asp-for="Summary" rows="2" class="form-control"></textarea>
+                <span asp-validation-for="Summary" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-text-paragraph"></i> Content</h2>
+        <label asp-for="Body" class="form-label">Page text</label>
+        <textarea asp-for="Body" rows="14" class="form-control"></textarea>
+        <div class="form-text">Plain text; leave a blank line between paragraphs.</div>
+        <span asp-validation-for="Body" class="text-danger"></span>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title"><i class="bi bi-list-ol"></i> Menu options</h2>
+        <div class="form-grid">
+            <div>
+                <label asp-for="SortOrder" class="form-label"></label>
+                <input asp-for="SortOrder" type="number" min="0" max="100" class="form-control" />
+                <span asp-validation-for="SortOrder" class="text-danger"></span>
+            </div>
+            <div class="align-end">
+                <div class="form-check-card">
+                    <div class="form-check form-switch">
+                        <input asp-for="ShowInAboutMenu" class="form-check-input" role="switch" />
+                        <label asp-for="ShowInAboutMenu" class="form-check-label">Show in the About us menu</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check2"></i> Save page</button>
+        <a asp-action="Pages" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+        @if (Model.ShowInAboutMenu)
+        {
+            <a asp-controller="Home" asp-action="AboutSection" asp-route-slug="@Model.Slug" class="btn btn-link">View page</a>
+        }
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

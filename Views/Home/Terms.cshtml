@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Terms and conditions";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Terms and conditions</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Using Give-AID</p>
+    <h1>Terms and conditions</h1>
+    <p class="lead">The simple rules for using the Give-AID website and taking part in the network.</p>
+</div>
+
+<div class="prose-wrap">
+    <div class="prose">
+        <p class="text-muted small">Last updated: @DateTime.UtcNow.ToString("MMMM yyyy")</p>
+
+        <h2>Using this website</h2>
+        <p>Give-AID is a community giving network that connects donors with NGOs and partner organisations. You may browse the public pages freely. Registered members can also donate, raise queries, register interest in programmes and invite friends.</p>
+
+        <h2>Your account</h2>
+        <p>You must give accurate registration details and keep your password private. You are responsible for activity under your account. Do not share your login or create accounts for other people. We may suspend an account that is used to abuse the site.</p>
+
+        <h2>Donations</h2>
+        <p>Donations on this site are a demonstration. Card details are validated but no real payment is taken and no money is transferred. A donation is recorded as a pledge with the cause you selected and can be viewed in your account. Card numbers and security codes are never stored.</p>
+
+        <h2>Inviting friends</h2>
+        <p>Only invite people you know and who are happy to receive an email from you. Do not use the invitation feature to send bulk or unsolicited mail.</p>
+
+        <h2>Queries and programme interest</h2>
+        <p>Administrator replies to your queries are shown in your account under My queries; they are not emailed to you. Programme interest you submit is shared with the site administrator so the NGO can plan the activity.</p>
+
+        <h2>Content and conduct</h2>
+        <p>NGO, partner, programme, gallery and page content is managed by the administrator. Do not submit messages that are false, abusive, unlawful or that contain another person's private information without permission.</p>
+
+        <h2>Availability and changes</h2>
+        <p>We try to keep the site available but cannot promise uninterrupted service. We may change, pause or remove features, and we may update these terms. The date at the top shows the latest version.</p>
+
+        <h2>Liability</h2>
+        <p>The site is provided as a demonstration for community support. To the extent the law allows, Give-AID is not liable for loss caused by relying on information published by a listed NGO or partner.</p>
+
+        <p>Questions about these terms? Use our <a asp-action="ContactUs">Contact Us</a> page or <a asp-controller="Contact" asp-action="Create">raise a query</a>. See also our <a asp-action="Privacy">Privacy policy</a>.</p>
+    </div>
+</div>

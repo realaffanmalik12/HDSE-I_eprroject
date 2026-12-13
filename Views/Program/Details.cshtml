@@ -1,0 +1,78 @@
+@model NGO.Models.Program
+@{
+    Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = Model.Title;
+    var canRegister = User.IsInRole("User") && !User.IsInRole("Admin") && Model.Status != "Completed";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Programmes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+    <span class="chip mb-2">@Model.Category</span>
+    <h1>@Model.Title</h1>
+    <p class="lead">@Model.Ngo.Name · @Model.Location · @Model.ScheduleDate.ToLocalTime().ToString("f")</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">About this programme</h2>
+                <p class="text-muted mb-0">@Model.Description</p>
+            </div>
+        </div>
+        <div class="table-actions mt-3" style="justify-content:flex-start;">
+            <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> All programmes</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-success"><i class="bi bi-pencil-square"></i> Edit</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger"><i class="bi bi-trash3"></i> Delete</a>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">Programme details</h2>
+                <dl class="detail-list mt-0">
+                    <div><dt>Organised by</dt><dd>@Model.Ngo.Name</dd></div>
+                    <div><dt>Location</dt><dd>@Model.Location</dd></div>
+                    <div><dt>Schedule</dt><dd>@Model.ScheduleDate.ToLocalTime().ToString("f")</dd></div>
+                    <div><dt>Status</dt><dd><span class="badge @(Model.Status == "Completed" ? "text-bg-light" : "text-bg-success")">@Model.Status</span></dd></div>
+                </dl>
+
+                @if (TempData["StatusMessage"] is string message)
+                {
+                    <div class="alert alert-info" role="status"><i class="bi bi-info-circle me-2"></i>@message</div>
+                }
+
+                @if (canRegister)
+                {
+                    <form asp-action="Register" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <label for="notes" class="form-label">Interest / volunteer note</label>
+                        <textarea id="notes" name="notes" maxlength="400" rows="3" class="form-control" placeholder="Tell us how you would like to take part (optional)."></textarea>
+                        <button class="btn btn-success mt-3"><i class="bi bi-hand-thumbs-up"></i> Register interest</button>
+                    </form>
+                }
+                else if (User.Identity?.IsAuthenticated != true && Model.Status != "Completed")
+                {
+                    <p class="text-muted">Sign in as a member to register your interest.</p>
+                    <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Context.Request.Path" class="btn btn-success"><i class="bi bi-box-arrow-in-right"></i> Log in to register</a>
+                }
+                else if (Model.Status == "Completed")
+                {
+                    <p class="text-muted mb-0">This programme has finished. Browse the gallery for moments from the day.</p>
+                    <a asp-controller="Gallery" asp-action="Index" class="btn btn-outline-secondary mt-2"><i class="bi bi-images"></i> View gallery</a>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <p class="text-muted mb-0">Interest registration is available to member accounts.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

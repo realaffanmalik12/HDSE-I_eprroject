@@ -1,0 +1,111 @@
+@model IEnumerable<NGO.Models.Donation>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Donation report";
+    var donations = Model.ToList();
+    var report = donations
+        .GroupBy(item => new { item.UserId, item.DonationCauseId, CauseName = item.DonationCause?.Name ?? "Unknown cause" })
+        .OrderBy(group => group.Key.CauseName);
+    var causeTotals = donations
+        .GroupBy(item => new { item.DonationCauseId, CauseName = item.DonationCause?.Name ?? "Unknown cause" })
+        .OrderBy(group => group.Key.CauseName);
+    var grandTotal = donations.Sum(item => item.Amount);
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Donations</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin · donation report</p>
+    <h1>@grandTotal.ToString("C") pledged</h1>
+    <p class="lead">Every donation was made through the demo card form. Details were validated, but no real money was received.</p>
+</div>
+
+<section class="mb-5">
+    <div class="section-head">
+        <div><p class="eyebrow">By donor</p><h2>Totals by member and cause</h2></div>
+    </div>
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Donor</th><th>Email</th><th>Cause</th><th>Donations</th><th>Total</th></tr></thead>
+                <tbody>
+                @foreach (var group in report)
+                {
+                    var latest = group.OrderByDescending(item => item.DonatedAt).First();
+                    <tr>
+                        <td>@latest.DonorName</td>
+                        <td>@latest.DonorEmail</td>
+                        <td>@group.Key.CauseName</td>
+                        <td>@group.Count()</td>
+                        <td><strong>@group.Sum(item => item.Amount).ToString("C")</strong></td>
+                    </tr>
+                }
+                @if (!report.Any())
+                {
+                    <tr><td colspan="5" class="table-placeholder">No submitted donations yet.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="section-head">
+        <div><p class="eyebrow">By cause</p><h2>Totals by cause</h2></div>
+    </div>
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Cause</th><th>Donations</th><th>Total</th></tr></thead>
+                <tbody>
+                @foreach (var group in causeTotals)
+                {
+                    <tr><td>@group.Key.CauseName</td><td>@group.Count()</td><td><strong>@group.Sum(item => item.Amount).ToString("C")</strong></td></tr>
+                }
+                @if (!causeTotals.Any())
+                {
+                    <tr><td colspan="3" class="table-placeholder">No submitted donations yet.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-head">
+        <div><p class="eyebrow">All activity</p><h2>Individual donations</h2></div>
+        <a asp-action="Index" class="link-arrow">Back to dashboard</a>
+    </div>
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Date</th><th>Donor</th><th>Cause</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+                <tbody>
+                @foreach (var item in donations)
+                {
+                    <tr>
+                        <td>@item.DonatedAt.ToLocalTime().ToString("g")</td>
+                        <td>
+                            <span class="cell-title">@item.DonorName</span>
+                            <span class="cell-sub">@item.DonorEmail</span>
+                        </td>
+                        <td>@(item.DonationCause?.Name ?? "Unknown cause")</td>
+                        <td>@item.Amount.ToString("C")</td>
+                        <td><span class="badge text-bg-success">Submitted</span></td>
+                        <td><code>@item.TransactionReference</code></td>
+                    </tr>
+                }
+                @if (!donations.Any())
+                {
+                    <tr><td colspan="6" class="table-placeholder">No donations yet. Pledges made by members will appear here.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

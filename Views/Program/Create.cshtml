@@ -1,0 +1,29 @@
+@model NGO.Models.Program
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add programme";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Programmes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Add programme</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin</p>
+    <h1>Add a programme</h1>
+    <p class="lead">Schedule a welfare activity for one of the network NGOs.</p>
+</div>
+
+<form asp-action="Create" method="post" class="form-shell form-shell-wide">
+    <div asp-validation-summary="ModelOnly"></div>
+    <partial name="_ProgramForm" model="Model" />
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success"><i class="bi bi-plus-lg"></i> Create programme</button>
+        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

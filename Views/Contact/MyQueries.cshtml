@@ -1,0 +1,50 @@
+@model IEnumerable<NGO.Models.ContactQuery>
+@{
+    ViewData["Title"] = "My queries";
+    var queries = Model.ToList();
+}
+<div class="page-hero page-hero-compact">
+    <p class="eyebrow">Your account</p>
+    <h1>My queries</h1>
+    <p class="lead">Questions you have sent to the Give-AID administrator and the replies received.</p>
+</div>
+
+@if (TempData["StatusMessage"] is string message)
+{
+    <div class="alert alert-success" role="status"><i class="bi bi-check-circle me-2"></i>@message</div>
+}
+
+<div class="page-toolbar">
+    <div></div>
+    <div class="toolbar-actions">
+        <a asp-controller="Contact" asp-action="Create" class="btn btn-outline-success"><i class="bi bi-plus-lg"></i> New query</a>
+    </div>
+</div>
+
+@if (!queries.Any())
+{
+    <div class="empty-state"><i class="bi bi-chat-left-text d-block icon-lg mb-2"></i>You have not raised any queries yet.</div>
+}
+else
+{
+    <div class="list-panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Subject</th><th>Sent</th><th>Status</th><th>Admin reply</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in queries)
+                {
+                    <tr>
+                        <td><span class="cell-title">@item.Subject</span></td>
+                        <td>@item.CreatedAt.ToLocalTime().ToString("d")</td>
+                        <td><span class="badge @(item.IsResolved ? "text-bg-success" : "text-bg-warning")">@(item.IsResolved ? "Resolved" : "Open")</span></td>
+                        <td>@(string.IsNullOrWhiteSpace(item.AdminReply) ? "No reply yet" : item.AdminReply)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

@@ -1,0 +1,160 @@
+@model NGO.Models.AdminInvitationsViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Friend invitations";
+}
+<div class="page-hero page-hero-compact">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Invitations</li>
+        </ol>
+    </nav>
+    <p class="eyebrow">Admin · @Model.Total invitation@(Model.Total == 1 ? "" : "s")</p>
+    <h1>Friend invitations</h1>
+    <p class="lead">See which member invited whom and how many invitations turned into registered accounts.</p>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total invitations</span>
+        <strong class="stat-value">@Model.Total</strong>
+        <span class="stat-link">Across all members</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Joined</span>
+        <strong class="stat-value">@Model.Joined</strong>
+        <span class="stat-link">Accounts created</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Sent</span>
+        <strong class="stat-value">@Model.Awaiting</strong>
+        <span class="stat-link">Awaiting sign-up</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong class="stat-value">@Model.Pending</strong>
+        <span class="stat-link">Email not delivered</span>
+    </div>
+</div>
+
+<section aria-labelledby="invitation-inviters-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">By member</p>
+            <h2 id="invitation-inviters-heading">Who invited whom</h2>
+            <p class="section-note">An invitation counts as <strong>Joined</strong> when a registered account uses the invited email address.</p>
+        </div>
+    </div>
+
+    @if (!Model.Inviters.Any())
+    {
+        <div class="empty-state"><i class="bi bi-person-plus d-block icon-lg mb-2"></i>No members have invited anyone yet.</div>
+    }
+    else
+    {
+        <div class="list-panel">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th class="text-end">Invited</th>
+                            <th class="text-end">Joined</th>
+                            <th class="text-end">Sent</th>
+                            <th class="text-end">Pending</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var inviter in Model.Inviters)
+                    {
+                        <tr>
+                            <td>
+                                <span class="cell-title">@inviter.SenderName</span>
+                                <span class="cell-sub">@inviter.SenderEmail</span>
+                            </td>
+                            <td class="text-end">@inviter.Total</td>
+                            <td class="text-end">
+                                <span class="badge text-bg-success">@inviter.Joined</span>
+                            </td>
+                            <td class="text-end">@inviter.Awaiting</td>
+                            <td class="text-end">@inviter.Pending</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</section>
+
+<section class="mt-5" aria-labelledby="invitation-list-heading">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Activity</p>
+            <h2 id="invitation-list-heading">All invitations</h2>
+            <p class="section-note">Newest first. Invitations are matched by invited email address.</p>
+        </div>
+    </div>
+
+    @if (!Model.Invitations.Any())
+    {
+        <div class="empty-state"><i class="bi bi-envelope-paper d-block icon-lg mb-2"></i>No invitations have been sent yet.</div>
+    }
+    else
+    {
+        <div class="list-panel">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr><th>Invited email</th><th>Invited by</th><th>Status</th><th>Invited on</th><th>Account</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.Invitations)
+                    {
+                        <tr>
+                            <td>
+                                <span class="cell-title">@item.RecipientEmail</span>
+                                @if (!string.IsNullOrWhiteSpace(item.PersonalMessage))
+                                {
+                                    <span class="cell-sub">“@item.PersonalMessage”</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="cell-title">@item.InviterName</span>
+                                <span class="cell-sub">@item.InviterEmail</span>
+                            </td>
+                            <td>
+                                @switch (item.Status)
+                                {
+                                    case NGO.Models.InvitationStatus.Joined:
+                                        <span class="badge text-bg-success">Joined</span>
+                                        break;
+                                    case NGO.Models.InvitationStatus.Sent:
+                                        <span class="badge text-bg-warning">Sent</span>
+                                        break;
+                                    default:
+                                        <span class="badge text-bg-light">Pending</span>
+                                        break;
+                                }
+                            </td>
+                            <td>@item.SentAt.ToLocalTime().ToString("g")</td>
+                            <td>
+                                @if (item.Status == NGO.Models.InvitationStatus.Joined)
+                                {
+                                    <span class="cell-title">@(string.IsNullOrWhiteSpace(item.JoinedName) ? "Registered member" : item.JoinedName)</span>
+                                    <span class="cell-sub">Joined @item.JoinedAt?.ToLocalTime().ToString("d")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No account yet</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</section>

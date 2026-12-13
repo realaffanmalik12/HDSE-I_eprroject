@@ -1,0 +1,208 @@
+@inject NGO.Data.NGOContext SiteDb
+@{
+    var aboutPages = SiteDb.SitePages.AsNoTracking()
+        .Where(page => page.ShowInAboutMenu)
+        .OrderBy(page => page.SortOrder)
+        .Select(page => new { page.Title, page.Slug })
+        .ToList();
+    var isAdmin = User.IsInRole("Admin");
+    var isMember = User.IsInRole("User") && !isAdmin;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Give-AID connects donors with NGOs working for children, families, people with disabilities, women, youth and older people." />
+    <meta name="theme-color" content="#163f30" />
+    <title>@ViewData["Title"] · Give-AID</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NGO.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="sheader">
+        <div class="container sheader-inner">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Give-AID home">
+                <span class="brand-mark" aria-hidden="true">G</span>
+                <span class="brand-text">
+                    Give-AID
+                    <span class="brand-tag">Community giving network</span>
+                </span>
+            </a>
+
+            <button class="nav-toggle-btn" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                    aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-bar"></span>
+                <span class="toggler-bar"></span>
+                <span class="toggler-bar"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="siteNav">
+                <ul class="navbar-nav main-nav">
+                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                    @if (isAdmin)
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="DonationCause" asp-action="Index">Donation causes</a></li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Donate">Donate</a></li>
+                    }
+                    <li class="nav-item"><a class="nav-link" asp-controller="Program" asp-action="Index">Programmes</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">About us</a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutMenu">
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="About">About Give-AID</a></li>
+                            @foreach (var aboutPage in aboutPages)
+                            {
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="AboutSection" asp-route-slug="@aboutPage.Slug">@aboutPage.Title</a></li>
+                            }
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Partner" asp-action="Index">Our Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Gallery" asp-action="Index">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="HelpCentre">Help Centre</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="ContactUs">Contact Us</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="dropdown account-menu">
+                            <button class="account-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                @(isAdmin ? "Admin account" : "My account")
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                @if (isAdmin)
+                                {
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Admin dashboard</a></li>
+                                }
+                                else if (isMember)
+                                {
+                                    <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">My dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Donation" asp-action="MyDonations">My donations</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Contact" asp-action="MyQueries">My queries</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Friend" asp-action="Invite">Invite a friend</a></li>
+                                }
+                                <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Account settings</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                                        <button type="submit" class="dropdown-item">Log out</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="header-link" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+                        <a class="btn btn-success btn-sm" asp-area="Identity" asp-page="/Account/Register">Register</a>
+                    }
+                </div>
+
+                <div class="nav-mobile-extra">
+                    <a asp-controller="Ngo" asp-action="Index">Our NGOs</a>
+                    <a asp-controller="Home" asp-action="HelpCentre">Help Centre</a>
+                    <a asp-controller="Home" asp-action="ContactUs">Contact Us</a>
+                    @if (isMember)
+                    {
+                        <a asp-controller="Dashboard" asp-action="Index">My dashboard</a>
+                        <a asp-controller="Friend" asp-action="Invite">Invite a friend</a>
+                    }
+                    else if (isAdmin)
+                    {
+                        <a asp-controller="Admin" asp-action="Index">Admin dashboard</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" role="main" class="site-main container flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="brand-mark" aria-hidden="true">G</span>
+                        <span class="brand-text">
+                            Give-AID
+                            <span class="brand-tag">Community giving network</span>
+                        </span>
+                    </a>
+                    <p class="footer-mission">A network of NGOs and partners raising support for education, health care, disability support, women, youth and older people.</p>
+                </div>
+                <div class="footer-col">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-controller="Home" asp-action="About">About us</a></li>
+                        <li><a asp-controller="Program" asp-action="Index">Programmes</a></li>
+                        <li><a asp-controller="Gallery" asp-action="Index">Gallery</a></li>
+                        <li><a asp-controller="Ngo" asp-action="Index">Our NGOs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2>Get involved</h2>
+                    <ul>
+                        @if (isAdmin)
+                        {
+                            <li><a asp-controller="DonationCause" asp-action="Index">Manage causes</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-controller="Home" asp-action="Donate">Donate</a></li>
+                            <li><a asp-controller="DonationCause" asp-action="Index">Donation causes</a></li>
+                        }
+                        <li><a asp-controller="Partner" asp-action="Index">Our partners</a></li>
+                        @if (isMember)
+                        {
+                            <li><a asp-controller="Friend" asp-action="Invite">Invite a friend</a></li>
+                        }
+                        else if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <li><a asp-area="Identity" asp-page="/Account/Register">Register</a></li>
+                        }
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2>Support</h2>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="HelpCentre">Help Centre</a></li>
+                        <li><a asp-controller="Home" asp-action="ContactUs">Contact us</a></li>
+                        <li><a asp-controller="Contact" asp-action="Create">Raise a query</a></li>
+                        @if (isMember)
+                        {
+                            <li><a asp-controller="Contact" asp-action="MyQueries">My queries</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; @DateTime.UtcNow.Year Give-AID. Built for community support.</span>
+                <span>
+                    <a asp-controller="Home" asp-action="Privacy">Privacy policy</a>
+                    <span aria-hidden="true">·</span>
+                    <a asp-controller="Home" asp-action="Terms">Terms and conditions</a>
+                </span>
+                <span>Demo card payments only — no real money is transferred.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

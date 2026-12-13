@@ -1,0 +1,32 @@
+@model IEnumerable<NGO.Models.SitePage>
+@{
+    ViewData["Title"] = "About us";
+}
+<section class="page-hero">
+    <p class="eyebrow">About Give-AID</p>
+    <h1>A network of NGOs working for the needy</h1>
+    <p class="lead">Give-AID connects donors with NGOs that run welfare programmes for children, families, people with disabilities, women, youth and older people.</p>
+</section>
+
+<div class="about-grid">
+    @foreach (var item in Model)
+    {
+        <article class="about-card">
+            <h2>@item.Title</h2>
+            <p>@item.Summary</p>
+            <a asp-action="AboutSection" asp-route-slug="@item.Slug" class="link-arrow">Read more</a>
+        </article>
+    }
+</div>
+
+<section class="cta-band mt-4">
+    <div>
+        <p class="eyebrow">Need a hand?</p>
+        <h2>Have a question?</h2>
+        <p>Visit the Help Centre or send the administrator a query — we reply to every message.</p>
+    </div>
+    <div class="cta-actions">
+        <a asp-action="HelpCentre" class="btn btn-ghost-light">Help Centre</a>
+        <a asp-action="ContactUs" class="btn btn-accent">Contact Us</a>
+    </div>
+</section>

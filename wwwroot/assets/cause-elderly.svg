@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A bench beneath a tree and a warm sun">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <circle cx="940" cy="176" r="104" fill="#e6c486"/>
+  <path d="M0 650 Q 340 580 700 652 T 1200 626 V800 H0 Z" fill="#cfdcd2"/>
+  <rect x="0" y="716" width="1200" height="84" fill="#1f5c45"/>
+  <rect x="636" y="404" width="30" height="300" fill="#163f30" rx="13"/>
+  <circle cx="651" cy="336" r="130" fill="#1f5c45"/>
+  <circle cx="576" cy="392" r="76" fill="#2c7a5d"/>
+  <circle cx="740" cy="380" r="86" fill="#2c7a5d"/>
+  <rect x="300" y="520" width="300" height="26" rx="8" fill="#bd5a36"/>
+  <rect x="320" y="566" width="260" height="20" rx="7" fill="#c96b47"/>
+  <path d="M330 590 v96 M570 590 v96" stroke="#163f30" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="392" cy="486" r="26" fill="#f8e6dd"/>
+  <path d="M392 512 v20" stroke="#163f30" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="508" cy="486" r="26" fill="#f8e6dd"/>
+  <path d="M508 512 v20" stroke="#163f30" stroke-width="6" stroke-linecap="round"/>
+</svg>

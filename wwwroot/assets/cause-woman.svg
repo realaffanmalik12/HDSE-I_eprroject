@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A flower growing against a green arch">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <path d="M240 700 V390 a360 360 0 0 1 720 0 V700 Z" fill="#e5eee7"/>
+  <path d="M600 620 V360" stroke="#1f5c45" stroke-width="10" stroke-linecap="round"/>
+  <path d="M600 520 q -120 -12 -150 -106 q 128 -6 150 106 Z" fill="#1f5c45"/>
+  <path d="M600 566 q 120 -12 150 -106 q -128 -6 -150 106 Z" fill="#2c7a5d"/>
+  <g transform="translate(600 300)">
+    <circle cx="0" cy="-96" r="60" fill="#bd5a36"/>
+    <circle cx="82" cy="-48" r="60" fill="#c96b47"/>
+    <circle cx="82" cy="48" r="60" fill="#bd5a36"/>
+    <circle cx="0" cy="96" r="60" fill="#c96b47"/>
+    <circle cx="-82" cy="48" r="60" fill="#bd5a36"/>
+    <circle cx="-82" cy="-48" r="60" fill="#c96b47"/>
+    <circle cx="0" cy="0" r="58" fill="#e6c486"/>
+  </g>
+  <circle cx="300" cy="280" r="7" fill="#bd5a36"/>
+  <circle cx="900" cy="236" r="10" fill="#bd5a36"/>
+  <circle cx="860" cy="316" r="5" fill="#1f5c45"/>
+</svg>

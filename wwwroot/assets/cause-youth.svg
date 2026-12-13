@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Three young people with an upward arrow">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <circle cx="250" cy="190" r="90" fill="#e6c486" opacity=".8"/>
+  <path d="M0 660 Q 300 560 620 660 T 1200 620 V800 H0 Z" fill="#cfdcd2"/>
+  <g stroke="#163f30" stroke-width="4">
+    <circle cx="470" cy="368" r="46" fill="#fffdf7"/>
+    <path d="M470 414 v150 M470 448 l -54 40 M470 448 l 54 40 M470 564 l -42 84 M470 564 l 42 84" fill="none" stroke-linecap="round"/>
+    <circle cx="640" cy="330" r="52" fill="#e5eee7"/>
+    <path d="M640 382 v168 M640 420 l -62 46 M640 420 l 62 46 M640 550 l -46 96 M640 550 l 46 96" fill="none" stroke-linecap="round"/>
+    <circle cx="810" cy="376" r="44" fill="#f8e6dd" stroke="#bd5a36"/>
+    <path d="M810 420 v142 M810 454 l -50 38 M810 454 l 50 38 M810 562 l -40 82 M810 562 l 40 82" fill="none" stroke="#bd5a36" stroke-linecap="round"/>
+  </g>
+  <path d="M884 252 l 70 -70 l 44 44 l 92 -92" fill="none" stroke="#1f5c45" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1046 134 h 44 v 44" fill="none" stroke="#1f5c45" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

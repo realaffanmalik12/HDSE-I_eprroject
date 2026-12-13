@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A health cross and heartbeat line">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <circle cx="600" cy="400" r="300" fill="#e5eee7"/>
+  <circle cx="600" cy="400" r="344" fill="none" stroke="#cfdfd5" stroke-width="2"/>
+  <path d="M548 250 h104 v150 h150 v104 h-150 v150 h-104 v-150 h-150 v-104 h150 Z" fill="#1f5c45"/>
+  <path d="M96 566 h 250 l 46 -102 l 62 210 l 58 -260 l 52 152 h 530" fill="none" stroke="#bd5a36" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="240" cy="230" r="10" fill="#e6c486"/>
+  <circle cx="972" cy="264" r="14" fill="#e6c486"/>
+  <circle cx="990" cy="620" r="7" fill="#1f5c45"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Three children holding hands under a rainbow">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <path d="M240 470 a 360 360 0 0 1 720 0" fill="none" stroke="#e6c486" stroke-width="26" stroke-linecap="round"/>
+  <path d="M300 470 a 300 300 0 0 1 600 0" fill="none" stroke="#cfdfd5" stroke-width="20" stroke-linecap="round"/>
+  <path d="M0 650 Q 320 570 640 650 T 1200 626 V800 H0 Z" fill="#1f5c45"/>
+  <g>
+    <circle cx="420" cy="446" r="48" fill="#8b5e44"/>
+    <path d="M420 494 q -72 10 -80 94 v88 h160 v-88 q -8 -84 -80 -94 Z" fill="#bd5a36"/>
+    <path d="M340 560 q -50 12 -58 62" stroke="#bd5a36" stroke-width="20" stroke-linecap="round" fill="none"/>
+  </g>
+  <g>
+    <circle cx="600" cy="420" r="54" fill="#e8c7a8"/>
+    <path d="M600 472 q -82 10 -90 104 v100 h180 v-100 q -8 -94 -90 -104 Z" fill="#fffdf7"/>
+    <path d="M510 546 q -54 10 -62 70" stroke="#fffdf7" stroke-width="20" stroke-linecap="round" fill="none"/>
+  </g>
+  <g>
+    <circle cx="780" cy="446" r="48" fill="#8b5e44"/>
+    <path d="M780 494 q -72 10 -80 94 v88 h160 v-88 q -8 -84 -80 -94 Z" fill="#e6c486"/>
+    <path d="M860 560 q 50 12 58 62" stroke="#e6c486" stroke-width="20" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="M600 352 l 18 36 l 40 6 l -29 28 l 7 40 l -36 -19 l -36 19 l 7 -40 l -29 -28 l 40 -6 Z" fill="#bd5a36"/>
+  <circle cx="246" cy="244" r="9" fill="#bd5a36"/>
+  <circle cx="954" cy="286" r="13" fill="#e6c486"/>
+</svg>

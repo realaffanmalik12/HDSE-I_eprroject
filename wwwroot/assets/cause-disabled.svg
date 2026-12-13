@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A heart held by two open hands">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <circle cx="600" cy="400" r="300" fill="#e5eee7"/>
+  <circle cx="600" cy="400" r="336" fill="none" stroke="#cfdfd5" stroke-width="2"/>
+  <path d="M600 546 C 470 452 402 386 402 314 C 402 252 452 214 508 214 C 550 214 580 238 600 268 C 620 238 650 214 692 214 C 748 214 798 252 798 314 C 798 386 730 452 600 546 Z" fill="#bd5a36"/>
+  <path d="M232 470 q 78 -122 214 -128" fill="none" stroke="#1f5c45" stroke-width="22" stroke-linecap="round"/>
+  <path d="M968 470 q -78 -122 -214 -128" fill="none" stroke="#1f5c45" stroke-width="22" stroke-linecap="round"/>
+  <path d="M300 344 l 26 -54 l 28 64 l 26 -44" fill="none" stroke="#1f5c45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+  <path d="M900 344 l -26 -54 l -28 64 l -26 -44" fill="none" stroke="#1f5c45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+  <circle cx="300" cy="612" r="9" fill="#e6c486"/>
+  <circle cx="900" cy="612" r="13" fill="#e6c486"/>
+  <circle cx="600" cy="680" r="6" fill="#1f5c45"/>
+</svg>

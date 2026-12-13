@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A stack of coins with a growing sprout">
+  <rect width="1200" height="800" fill="#f7f2e7"/>
+  <ellipse cx="600" cy="600" rx="180" ry="46" fill="#bd5a36"/>
+  <path d="M420 600 v-54 q 180 46 360 0 v54" fill="#c96b47"/>
+  <ellipse cx="600" cy="546" rx="180" ry="46" fill="#e6c486"/>
+  <path d="M420 546 v-44 q 180 46 360 0 v44" fill="#d9a441"/>
+  <ellipse cx="600" cy="502" rx="180" ry="46" fill="#e6c486"/>
+  <path d="M600 490 V330" stroke="#1f5c45" stroke-width="14" stroke-linecap="round"/>
+  <path d="M600 380 q -100 -10 -124 -94 q 104 -4 124 94 Z" fill="#1f5c45"/>
+  <path d="M600 340 q 100 -10 124 -94 q -104 -4 -124 94 Z" fill="#2c7a5d"/>
+  <circle cx="600" cy="546" r="22" fill="#fffdf7" opacity=".6"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Two interlocking community blocks">
+  <rect width="1200" height="800" fill="#f7f2e7"/>
+  <rect x="300" y="260" width="300" height="300" rx="60" fill="#1f5c45"/>
+  <rect x="600" y="260" width="300" height="300" rx="60" fill="#bd5a36" opacity=".92"/>
+  <path d="M450 560 v70 q 0 40 40 40 h 220 q 40 0 40 -40 v-70" fill="none" stroke="#163f30" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="450" cy="410" r="46" fill="#f7f2e7"/>
+  <circle cx="750" cy="410" r="46" fill="#f7f2e7"/>
+  <circle cx="450" cy="410" r="18" fill="#1f5c45"/>
+  <circle cx="750" cy="410" r="18" fill="#bd5a36"/>
+</svg>

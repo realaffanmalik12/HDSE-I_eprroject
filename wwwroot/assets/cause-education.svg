@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="An open book beneath a green arch">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <path d="M210 660 V420 a390 390 0 0 1 780 0 V660 Z" fill="#e5eee7"/>
+  <path d="M210 660 V420 a390 390 0 0 1 780 0 V660" fill="none" stroke="#c6d8cb" stroke-width="3"/>
+  <circle cx="600" cy="196" r="66" fill="#e6c486"/>
+  <path d="M600 196 v-70 M600 196 h70" stroke="#bd5a36" stroke-width="5" stroke-linecap="round"/>
+  <path d="M318 470 q 138 -34 278 4 v170 q -140 -38 -278 -4 Z" fill="#fffdf7" stroke="#163f30" stroke-width="4"/>
+  <path d="M882 470 q -138 -34 -278 4 v170 q 140 -38 278 -4 Z" fill="#fffaf0" stroke="#163f30" stroke-width="4"/>
+  <path d="M604 476 v168" stroke="#163f30" stroke-width="4"/>
+  <path d="M362 514 q 92 -14 184 8 M362 550 q 92 -14 184 8 M362 586 q 92 -14 184 8" fill="none" stroke="#8aa294" stroke-width="4" stroke-linecap="round"/>
+  <path d="M654 522 q 92 -22 184 -8 M654 558 q 92 -22 184 -8" fill="none" stroke="#8aa294" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="930" cy="630" r="38" fill="#bd5a36"/>
+  <path d="M930 592 q 6 -16 22 -20" fill="none" stroke="#1f5c45" stroke-width="5" stroke-linecap="round"/>
+</svg>

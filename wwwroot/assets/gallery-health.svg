@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A heart with a stethoscope and pulse">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <circle cx="600" cy="390" r="310" fill="#e5eee7"/>
+  <path d="M600 574 C 442 464 360 386 360 300 C 360 224 420 178 486 178 C 536 178 574 208 600 246 C 626 208 664 178 714 178 C 780 178 840 224 840 300 C 840 386 758 464 600 574 Z" fill="#bd5a36"/>
+  <path d="M252 300 q 0 110 74 154 q 74 44 148 -10" fill="none" stroke="#1f5c45" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="252" cy="286" r="26" fill="#1f5c45"/>
+  <circle cx="252" cy="314" r="26" fill="#1f5c45"/>
+  <path d="M158 566 h 196 l 40 -86 l 54 190 l 52 -238 l 46 134 h 496" fill="none" stroke="#163f30" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="900" cy="230" r="12" fill="#e6c486"/>
+  <circle cx="960" cy="296" r="7" fill="#e6c486"/>
+</svg>

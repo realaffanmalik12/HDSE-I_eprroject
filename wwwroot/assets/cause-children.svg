@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A kite flying over green hills">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <circle cx="930" cy="170" r="118" fill="#e6c486"/>
+  <circle cx="930" cy="170" r="150" fill="none" stroke="#e0b978" stroke-width="2" opacity=".5"/>
+  <path d="M0 566 Q 250 460 520 560 T 1200 520 V800 H0 Z" fill="#cfdcd2"/>
+  <path d="M0 656 Q 300 548 640 656 T 1200 610 V800 H0 Z" fill="#1f5c45"/>
+  <path d="M0 716 Q 340 640 760 716 T 1200 700 V800 H0 Z" fill="#163f30"/>
+  <path d="M560 150 L690 310 L560 470 L430 310 Z" fill="#bd5a36"/>
+  <path d="M560 150 V470 M430 310 H690" stroke="#f8f3e7" stroke-width="6" opacity=".75"/>
+  <path d="M560 470 q 42 70 -14 120 q -56 50 -6 122" fill="none" stroke="#bd5a36" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 20"/>
+  <circle cx="238" cy="212" r="34" fill="#fffdf7" opacity=".9"/>
+  <circle cx="300" cy="212" r="44" fill="#fffdf7" opacity=".9"/>
+  <circle cx="360" cy="214" r="30" fill="#fffdf7" opacity=".9"/>
+  <circle cx="780" cy="600" r="10" fill="#e6c486"/>
+  <circle cx="860" cy="660" r="7" fill="#e6c486"/>
+  <circle cx="1010" cy="586" r="8" fill="#e6c486"/>
+</svg>

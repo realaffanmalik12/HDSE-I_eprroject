@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A classroom chalkboard and desk">
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <rect x="236" y="150" width="728" height="400" rx="22" fill="#1f5c45"/>
+  <rect x="270" y="184" width="660" height="332" rx="10" fill="#163f30"/>
+  <circle cx="392" cy="300" r="54" fill="none" stroke="#e5eee7" stroke-width="6"/>
+  <path d="M330 398 h 132 M330 438 h 96" stroke="#e5eee7" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M544 264 l 74 128 h -148 Z" fill="none" stroke="#e6c486" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M780 238 q 56 0 56 56 q 0 56 -56 56 q -56 0 -56 -56 q 0 -56 56 -56 Z" fill="none" stroke="#bd5a36" stroke-width="6"/>
+  <path d="M780 294 v56 M780 350 v56" stroke="#e6c486" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <rect x="196" y="550" width="808" height="26" rx="8" fill="#8aa294"/>
+  <path d="M240 576 v118 M960 576 v118" stroke="#163f30" stroke-width="16" stroke-linecap="round"/>
+  <rect x="520" y="500" width="160" height="50" rx="8" fill="#fffdf7"/>
+  <path d="M540 512 h120 M540 530 h84" stroke="#c6d8cb" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="330" cy="516" r="28" fill="#bd5a36"/>
+  <path d="M330 490 q 6 -16 20 -18" fill="none" stroke="#1f5c45" stroke-width="5" stroke-linecap="round"/>
+</svg>

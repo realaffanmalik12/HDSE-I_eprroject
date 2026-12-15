@@ -1,0 +1,279 @@
+@model NGO.Models.ContactQuery
+@{
+    ViewData["Title"] = "Send a query";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --cream: #f7f5ef;
+        --sand: #efe6cf;
+        --paper: #fffdf8;
+        --ink: #1b2a47;
+        --navy: #1b2a47;
+        --terra: #c2472f;
+        --terra-hover: #a93b25;
+        --peach: #f4a68c;
+        --teal: #2f7f73;
+        --muted: #4f5668;
+        --line: #e4dccb;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(27, 42, 71, .08);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+        background-color: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+    }
+
+    .ga-contact-page {
+        max-width: 820px;
+        margin: 2rem auto 4rem;
+        padding: 0 1rem;
+    }
+
+    .ga-hero-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2.25rem 2.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.75rem;
+    }
+
+    .ga-breadcrumb {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem 0;
+        font-size: 0.875rem;
+        color: var(--muted);
+        gap: 0.5rem;
+    }
+
+    .ga-breadcrumb a {
+        color: var(--terra);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .ga-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .ga-eyebrow {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--terra);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: var(--terra);
+    }
+
+    .ga-title {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 0.6rem;
+    }
+
+    .ga-lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+        margin-bottom: 0;
+    }
+
+    .ga-signed-pill {
+        background: var(--sand);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.7rem 1.35rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        margin-bottom: 1.5rem;
+    }
+
+    .ga-signed-pill i {
+        color: var(--teal);
+        font-size: 1.1rem;
+    }
+
+    .ga-form-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2.25rem 2.5rem;
+        box-shadow: var(--shadow);
+    }
+
+    .ga-section-heading {
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .ga-section-heading i {
+        color: var(--terra);
+    }
+
+    .ga-label {
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .ga-field {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: var(--sans);
+        background: #fff;
+        color: var(--ink);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .ga-field:focus {
+        border-color: var(--teal);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(47, 127, 115, 0.2);
+    }
+
+    .ga-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 1.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .ga-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+        background: var(--terra);
+        color: #fff;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .ga-btn-primary:hover {
+        background: var(--terra-hover);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .ga-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 1rem;
+        background: transparent;
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .ga-btn-outline:hover {
+        background: var(--ink);
+        color: #fff;
+    }
+</style>
+
+<div class="ga-contact-page">
+    <div class="ga-hero-card">
+        <nav aria-label="breadcrumb">
+            <ol class="ga-breadcrumb">
+                <li><a asp-controller="Home" asp-action="ContactUs">Contact us</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">Send a query</li>
+            </ol>
+        </nav>
+        <p class="ga-eyebrow">We are here to help</p>
+        <h1 class="ga-title">Send us a query</h1>
+        <p class="ga-lead">The administrator answers here in the site. Your reply appears under My queries — no email is sent.</p>
+    </div>
+
+    <div class="ga-signed-pill" role="note">
+        <i class="bi bi-person-check"></i>
+        <span>Signed in as <strong>@Model.SenderName</strong></span>
+    </div>
+
+    <form asp-action="Create" method="post" class="ga-form-card">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div>
+            <h2 class="ga-section-heading"><i class="bi bi-chat-left-text"></i> Your question</h2>
+            <div class="mb-3">
+                <label asp-for="Subject" class="ga-label"></label>
+                <input asp-for="Subject" class="ga-field" placeholder="A short subject" />
+                <span asp-validation-for="Subject" class="text-danger small"></span>
+            </div>
+            <div class="mb-2">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label asp-for="Message" class="ga-label mb-1"></label>
+                    <small class="text-muted" id="msgCharCounter">0 characters</small>
+                </div>
+                <textarea asp-for="Message" id="queryMessageBox" rows="6" class="ga-field" placeholder="Write your question here…"></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="ga-actions">
+            <button type="submit" class="ga-btn-primary"><i class="bi bi-send"></i> Send query</button>
+            <a asp-controller="Contact" asp-action="MyQueries" class="ga-btn-outline">My queries</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    (function () {
+        const box = document.getElementById('queryMessageBox');
+        const counter = document.getElementById('msgCharCounter');
+        if (!box || !counter) return;
+        const update = () => { counter.textContent = box.value.length + ' characters'; };
+        box.addEventListener('input', update);
+        update();
+    })();
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

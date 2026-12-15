@@ -1,0 +1,705 @@
+@model NGO.Models.MemberDashboardViewModel
+@{
+    ViewData["Title"] = "My dashboard";
+    var member = Model.Member;
+    var firstName = string.IsNullOrWhiteSpace(member.FullName)
+        ? "there"
+        : member.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
+    string Initials(string name) => string.Concat(name
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(word => char.ToUpperInvariant(word[0])));
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --cream: #f7f5ef;
+        --sand: #efe6cf;
+        --paper: #fffdf8;
+        --ink: #1b2a47;
+        --navy: #1b2a47;
+        --terra: #c2472f;
+        --terra-hover: #a93b25;
+        --peach: #f4a68c;
+        --teal: #2f7f73;
+        --muted: #4f5668;
+        --line: #e4dccb;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(27, 42, 71, .08);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+        background-color: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+    }
+
+    .ga-dash-wrap {
+        max-width: 1200px;
+        margin: 2rem auto 4rem;
+        padding: 0 1rem;
+    }
+
+    .ga-hero-banner {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2.25rem 2.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .ga-eyebrow {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--terra);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: var(--terra);
+    }
+
+    .ga-title {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 650px;
+        margin-bottom: 0;
+    }
+
+    /* Stat Cards */
+    .ga-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2.25rem;
+    }
+
+    @media (max-width: 992px) {
+        .ga-stat-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .ga-stat-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .ga-stat-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.5rem 1.65rem;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: var(--ink);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    a.ga-stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(27, 42, 71, 0.12);
+        border-color: var(--ink);
+        color: var(--ink);
+    }
+
+    .ga-stat-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+    }
+
+    .ga-stat-value {
+        font-family: var(--serif);
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-stat-link {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--terra);
+        margin-top: auto;
+    }
+
+    /* Profile Card */
+    .ga-profile-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.85rem;
+        box-shadow: var(--shadow);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ga-avatar-mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        background: var(--teal);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .ga-profile-dl {
+        border-top: 1px solid var(--line);
+        padding-top: 1.15rem;
+        margin-top: 0.5rem;
+    }
+
+    .ga-profile-dl dt {
+        color: var(--muted);
+        font-weight: 500;
+        padding-bottom: 0.45rem;
+    }
+
+    .ga-profile-dl dd {
+        color: var(--ink);
+        font-weight: 600;
+        padding-bottom: 0.45rem;
+        margin-bottom: 0;
+    }
+
+    /* Section Headers */
+    .ga-section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .ga-section-title {
+        font-family: var(--serif);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 0;
+    }
+
+    .ga-section-note {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 0.25rem 0 0;
+    }
+
+    .ga-text-link {
+        font-weight: 600;
+        color: var(--terra);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.95rem;
+    }
+
+    .ga-text-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        color: var(--terra-hover);
+    }
+
+    /* Tables & Panels */
+    .ga-panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .ga-table {
+        margin-bottom: 0;
+        color: var(--ink);
+    }
+
+    .ga-table thead th {
+        background: var(--sand);
+        color: var(--ink);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-bottom: 1px solid var(--line);
+        padding: 0.9rem 1.25rem;
+    }
+
+    .ga-table tbody td {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+    }
+
+    .ga-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .ga-table tbody tr:hover {
+        background-color: rgba(239, 230, 207, 0.3);
+    }
+
+    .ga-cell-title {
+        display: block;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .ga-cell-sub {
+        display: block;
+        font-size: 0.84rem;
+        color: var(--muted);
+    }
+
+    /* Badges */
+    .ga-badge {
+        display: inline-block;
+        padding: 0.32rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+    }
+
+    .ga-badge-success {
+        background: #e1f2ef;
+        color: var(--teal);
+    }
+
+    .ga-badge-warning {
+        background: #fcebe6;
+        color: var(--terra);
+    }
+
+    .ga-badge-neutral {
+        background: var(--sand);
+        color: var(--ink);
+    }
+
+    /* Empty State */
+    .ga-empty {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        box-shadow: var(--shadow);
+    }
+
+    .ga-empty i {
+        font-size: 2rem;
+        color: var(--terra);
+        margin-bottom: 0.6rem;
+        display: block;
+    }
+
+    /* Buttons */
+    .ga-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background: var(--terra);
+        color: #fff;
+        text-decoration: none;
+        border: 2px solid transparent;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .ga-btn-primary:hover {
+        background: var(--terra-hover);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .ga-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .ga-btn-outline:hover {
+        background: var(--ink);
+        color: #fff;
+    }
+
+    .ga-quick-bar {
+        background: var(--sand);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.35rem 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .ga-quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+</style>
+
+<div class="ga-dash-wrap">
+    <!-- Hero Welcome -->
+    <div class="ga-hero-banner">
+        <div>
+            <p class="ga-eyebrow">Your dashboard</p>
+            <h1 class="ga-title">Welcome back, @firstName</h1>
+            <p class="ga-lead">Your giving, invitations, queries and programme interest — all in one place. Member since @member.CreatedAt.ToLocalTime().ToString("MMMM yyyy").</p>
+        </div>
+        <div>
+            <a asp-controller="Home" asp-action="Donate" class="ga-btn-primary">
+                <i class="bi bi-heart-fill"></i> Make a donation →
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="ga-stat-grid">
+        <div class="ga-stat-card">
+            <span class="ga-stat-label">Total given</span>
+            <strong class="ga-stat-value">@Model.TotalDonated.ToString("C")</strong>
+            <span class="ga-stat-link">Demo payments only</span>
+        </div>
+        <a class="ga-stat-card" asp-controller="Donation" asp-action="MyDonations">
+            <span class="ga-stat-label">Donations</span>
+            <strong class="ga-stat-value">@Model.Donations.Count</strong>
+            <span class="ga-stat-link">View receipts →</span>
+        </a>
+        <a class="ga-stat-card" asp-controller="Friend" asp-action="Invite">
+            <span class="ga-stat-label">Friends joined</span>
+            <strong class="ga-stat-value">@Model.InvitationsJoined</strong>
+            <span class="ga-stat-link">@Model.Invitations.Count invited in total →</span>
+        </a>
+        <a class="ga-stat-card" asp-controller="Contact" asp-action="MyQueries">
+            <span class="ga-stat-label">Open queries</span>
+            <strong class="ga-stat-value">@Model.OpenQueryCount</strong>
+            <span class="ga-stat-link">See your messages →</span>
+        </a>
+    </div>
+
+    <!-- Profile & Recent Donations -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-4">
+            <div class="ga-profile-card">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="ga-avatar-mark" aria-hidden="true">@Initials(member.FullName)</span>
+                    <div>
+                        <div class="ga-cell-title fs-5" style="font-family: var(--serif);">@member.FullName</div>
+                        <div class="ga-cell-sub">@member.Email</div>
+                    </div>
+                </div>
+                <dl class="row mb-0 small ga-profile-dl">
+                    <dt class="col-5">Profession</dt>
+                    <dd class="col-7">@(string.IsNullOrWhiteSpace(member.Profession) ? "—" : member.Profession)</dd>
+                    <dt class="col-5">Organisation</dt>
+                    <dd class="col-7">@(string.IsNullOrWhiteSpace(member.Organization) ? "—" : member.Organization)</dd>
+                    <dt class="col-5">City</dt>
+                    <dd class="col-7">@(string.IsNullOrWhiteSpace(member.City) ? "—" : member.City)</dd>
+                    <dt class="col-5">Address</dt>
+                    <dd class="col-7">@(string.IsNullOrWhiteSpace(member.Address) ? "—" : member.Address)</dd>
+                    <dt class="col-5">Joined</dt>
+                    <dd class="col-7">@member.CreatedAt.ToLocalTime().ToString("d MMMM yyyy")</dd>
+                </dl>
+                <a asp-area="Identity" asp-page="/Account/Manage/Index" class="ga-btn-outline mt-auto align-self-start">
+                    <i class="bi bi-pencil"></i> Edit account details
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="ga-section-head">
+                <div>
+                    <p class="ga-eyebrow mb-1">Giving history</p>
+                    <h2 class="ga-section-title">Recent donations</h2>
+                </div>
+                <a asp-controller="Donation" asp-action="MyDonations" class="ga-text-link">All donations →</a>
+            </div>
+
+            @if (!Model.Donations.Any())
+            {
+                <div class="ga-empty">
+                    <i class="bi bi-receipt"></i>
+                    <p class="mb-3">You have not made any donations yet.</p>
+                    <a asp-controller="Home" asp-action="Donate" class="ga-btn-primary">Make your first donation</a>
+                </div>
+            }
+            else
+            {
+                <div class="ga-panel">
+                    <div class="table-responsive">
+                        <table class="table ga-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Cause</th>
+                                    <th>Amount</th>
+                                    <th>Card</th>
+                                    <th class="text-end">Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var donation in Model.Donations.Take(5))
+                            {
+                                <tr>
+                                    <td class="text-nowrap">@donation.DonatedAt.ToLocalTime().ToString("d MMM yyyy")</td>
+                                    <td class="fw-medium">@(donation.DonationCause?.Name ?? "Unknown cause")</td>
+                                    <td><strong style="font-family: var(--serif); font-size: 1.05rem;">@donation.Amount.ToString("C")</strong></td>
+                                    <td class="text-muted small">@(donation.CardBrand ?? "Card") •••• @donation.CardLast4</td>
+                                    <td class="text-end">
+                                        <a asp-controller="Donation" asp-action="Receipt" asp-route-id="@donation.Id" class="ga-btn-outline py-1 px-3">
+                                            <i class="bi bi-receipt"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Invitations Sent -->
+    <section aria-labelledby="dashboard-invitations-heading" class="mb-5">
+        <div class="ga-section-head">
+            <div>
+                <p class="ga-eyebrow mb-1">Your network</p>
+                <h2 id="dashboard-invitations-heading" class="ga-section-title">Invitations you sent</h2>
+                <p class="ga-section-note">@Model.Invitations.Count invited · @Model.InvitationsJoined joined · @Model.InvitationsSent awaiting · @Model.InvitationsPending pending</p>
+            </div>
+            <a asp-controller="Friend" asp-action="Invite" class="ga-text-link">Invite a friend →</a>
+        </div>
+
+        @if (!Model.Invitations.Any())
+        {
+            <div class="ga-empty">
+                <i class="bi bi-envelope-paper"></i>
+                <p class="mb-3">You have not invited anyone yet.</p>
+                <a asp-controller="Friend" asp-action="Invite" class="ga-btn-primary">Send your first invitation</a>
+            </div>
+        }
+        else
+        {
+            <div class="ga-panel">
+                <div class="table-responsive">
+                    <table class="table ga-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Invited email</th>
+                                <th>Status</th>
+                                <th>Invited on</th>
+                                <th>Account</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var invitation in Model.Invitations.Take(5))
+                        {
+                            <tr>
+                                <td><span class="ga-cell-title">@invitation.RecipientEmail</span></td>
+                                <td>
+                                    @switch (invitation.Status)
+                                    {
+                                        case NGO.Models.InvitationStatus.Joined:
+                                            <span class="ga-badge ga-badge-success">Joined</span>
+                                            break;
+                                        case NGO.Models.InvitationStatus.Sent:
+                                            <span class="ga-badge ga-badge-warning">Sent</span>
+                                            break;
+                                        default:
+                                            <span class="ga-badge ga-badge-neutral">Pending</span>
+                                            break;
+                                    }
+                                </td>
+                                <td class="text-muted">@invitation.SentAt.ToLocalTime().ToString("d")</td>
+                                <td>
+                                    @if (invitation.Status == NGO.Models.InvitationStatus.Joined)
+                                    {
+                                        <span class="ga-cell-title">@(string.IsNullOrWhiteSpace(invitation.JoinedName) ? "Registered member" : invitation.JoinedName)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No account yet</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </section>
+
+    <!-- Queries & Programme Interest -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="ga-section-head">
+                <div>
+                    <p class="ga-eyebrow mb-1">Support</p>
+                    <h2 class="ga-section-title">Your queries</h2>
+                </div>
+                <a asp-controller="Contact" asp-action="MyQueries" class="ga-text-link">All queries →</a>
+            </div>
+
+            @if (!Model.Queries.Any())
+            {
+                <div class="ga-empty">
+                    <i class="bi bi-chat-left-text"></i>
+                    <p class="mb-3">You have not raised a query yet.</p>
+                    <a asp-controller="Contact" asp-action="Create" class="ga-btn-primary">Contact the team</a>
+                </div>
+            }
+            else
+            {
+                <div class="ga-panel">
+                    <div class="table-responsive">
+                        <table class="table ga-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Raised</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var query in Model.Queries)
+                            {
+                                <tr>
+                                    <td><span class="ga-cell-title">@query.Subject</span></td>
+                                    <td>
+                                        <span class="ga-badge @(query.IsResolved ? "ga-badge-success" : "ga-badge-warning")">
+                                            @(query.IsResolved ? "Answered" : "Open")
+                                        </span>
+                                    </td>
+                                    <td class="text-muted text-nowrap">@query.CreatedAt.ToLocalTime().ToString("d MMM")</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-6">
+            <div class="ga-section-head">
+                <div>
+                    <p class="ga-eyebrow mb-1">Get involved</p>
+                    <h2 class="ga-section-title">Programme interest</h2>
+                </div>
+                <a asp-controller="Program" asp-action="Index" class="ga-text-link">All programmes →</a>
+            </div>
+
+            @if (!Model.Registrations.Any())
+            {
+                <div class="ga-empty">
+                    <i class="bi bi-calendar-heart"></i>
+                    <p class="mb-3">You have not registered interest in a programme yet.</p>
+                    <a asp-controller="Program" asp-action="Index" class="ga-btn-primary">Browse programmes</a>
+                </div>
+            }
+            else
+            {
+                <div class="ga-panel">
+                    <div class="table-responsive">
+                        <table class="table ga-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Programme</th>
+                                    <th>When</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var registration in Model.Registrations)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="ga-cell-title">@registration.Program.Title</span>
+                                        <span class="ga-cell-sub">@(registration.Program.Ngo?.Name ?? "Partner NGO")</span>
+                                    </td>
+                                    <td class="text-muted text-nowrap">@registration.Program.ScheduleDate.ToLocalTime().ToString("d MMM yyyy")</td>
+                                    <td><span class="ga-badge ga-badge-success">@registration.Status</span></td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Quick Links Footer Bar -->
+    <div class="ga-quick-bar">
+        <span class="fw-semibold" style="font-family: var(--serif); font-size: 1.15rem;">Quick actions</span>
+        <div class="ga-quick-links">
+            <a asp-controller="Home" asp-action="Donate" class="ga-btn-outline"><i class="bi bi-heart"></i> Donate</a>
+            <a asp-controller="Friend" asp-action="Invite" class="ga-btn-outline"><i class="bi bi-person-plus"></i> Invite a friend</a>
+            <a asp-controller="Contact" asp-action="Create" class="ga-btn-outline"><i class="bi bi-chat-left-text"></i> Raise a query</a>
+            <a asp-area="Identity" asp-page="/Account/Manage/Index" class="ga-btn-outline"><i class="bi bi-gear"></i> Account settings</a>
+        </div>
+    </div>
+</div>

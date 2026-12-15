@@ -1,0 +1,74 @@
+<!-- Partial: Gallery/_galleryform.html -->
+<div class="ga-gallery-form-partial">
+  <div class="row g-3">
+    <div class="col-12" id="currentPreviewWrap">
+      <label class="ga-label">Current photo preview</label>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);height:220px;background:var(--navy);">
+        <img id="galleryPreviewImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80" alt="Gallery item preview" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+
+    <div class="col-12">
+      <label for="photoFile" class="ga-label">Upload photo</label>
+      <label for="photoFile" style="border:2px dashed var(--line);border-radius:16px;background:var(--cream);padding:1.75rem;text-align:center;cursor:pointer;display:block;transition:border-color .2s,background .2s;">
+        <div style="width:46px;height:46px;border-radius:14px;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:1.3rem;margin:0 auto .65rem;box-shadow:var(--shadow);">
+          <i class="bi bi-image"></i>
+        </div>
+        <div class="fw-semibold" id="fileLabel">Choose a photo (JPG, PNG, or WebP)</div>
+        <div class="small text-muted mt-1">Recommended minimum width: 1200px</div>
+        <input id="photoFile" name="PhotoFile" type="file" accept="image/*" class="d-none">
+      </label>
+    </div>
+
+    <div class="col-md-8">
+      <label for="photoTitle" class="ga-label">Photo title</label>
+      <input id="photoTitle" name="Title" class="ga-field" placeholder="e.g. Afternoon story circle" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="photoTheme" class="ga-label">Theme / Category</label>
+      <select id="photoTheme" name="Category" class="ga-select" required>
+        <option value="Education">Education</option>
+        <option value="Health">Health</option>
+        <option value="Youth">Youth</option>
+        <option value="Volunteers">Volunteers</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="photoLocation" class="ga-label">Location / Partner NGO</label>
+      <input id="photoLocation" name="Location" class="ga-field" placeholder="e.g. Lashkar Learning Room · Karachi" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="photoDate" class="ga-label">Date captured</label>
+      <input id="photoDate" name="CapturedDate" type="date" class="ga-field">
+    </div>
+
+    <div class="col-12">
+      <label for="photoCaption" class="ga-label">Caption</label>
+      <textarea id="photoCaption" name="Caption" rows="4" class="ga-textarea" placeholder="Write a short sentence describing what is happening in the photo..." required></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const fileInput = document.getElementById('photoFile');
+    const fileLabel = document.getElementById('fileLabel');
+    const previewImg = document.getElementById('galleryPreviewImg');
+
+    if (fileInput) {
+      fileInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        fileLabel.textContent = 'Selected: ' + file.name;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          if (previewImg) previewImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  })();
+</script>

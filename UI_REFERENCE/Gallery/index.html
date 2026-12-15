@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Give-AID</title>
+<meta name="theme-color" content="#f7f5ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f5ef;
+    --sand:#efe6cf;
+    --paper:#fffdf8;
+    --ink:#1b2a47;
+    --navy:#1b2a47;
+    --terra:#c2472f;
+    --terra-hover:#a93b25;
+    --peach:#f4a68c;
+    --teal:#2f7f73;
+    --muted:#4f5668;
+    --line:#e4dccb;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(27,42,71,.08);
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s;font-family:var(--sans)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-hover);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Header (Matched to index.html) */
+  header.site{background:var(--navy);padding:22px 0;position:relative;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:24px;color:#fff}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--terra);font-size:20px}
+  .menu{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .menu a{color:#fff;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+  .menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--peach)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-right .register{color:#fff;font-weight:600;font-size:16px}
+  .nav-right .register:hover{text-decoration:underline;text-underline-offset:4px}
+  .nav-right .btn{padding:11px 20px;font-size:15px}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* Page Content */
+  .ga-page{max-width:1200px;margin:2.75rem auto 4.5rem;padding:0 24px}
+  .eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--terra)}
+
+  .ga-hero-banner{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:2.5rem;box-shadow:var(--shadow);margin-bottom:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+  .ga-hero-banner h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4vw,46px);line-height:1.15;margin-bottom:10px}
+  .ga-hero-banner p.lead{color:var(--muted);font-size:18px;max-width:600px;margin:0}
+
+  .ga-filter-bar{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2.25rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+  .ga-filter-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+  .ga-filter-pill{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.5rem 1.05rem;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+  .ga-filter-pill:hover{border-color:var(--ink)}
+  .ga-filter-pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .ga-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ga-photo-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
+  .ga-photo-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(27,42,71,.12)}
+  .ga-photo-frame{position:relative;height:240px;background:var(--navy);overflow:hidden}
+  .ga-photo-frame img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .ga-photo-card:hover .ga-photo-frame img{transform:scale(1.04)}
+  .ga-photo-tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .ga-photo-expand{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+  .ga-photo-body{padding:1.35rem 1.5rem;display:flex;flex-direction:column;flex:1}
+  .ga-photo-meta{font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:500}
+  .ga-photo-title{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:6px;line-height:1.25}
+  .ga-photo-caption{font-size:15px;color:var(--muted);margin:0}
+
+  /* Lightbox Modal */
+  .ga-lightbox{position:fixed;inset:0;background:rgba(18,26,44,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+  .ga-lightbox.open{display:flex}
+  .ga-lightbox-inner{background:var(--paper);border-radius:22px;max-width:860px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .ga-lightbox-img{max-height:65vh;width:100%;object-fit:cover;background:var(--navy)}
+  .ga-lightbox-foot{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+  /* Footer (Matched to index.html) */
+  footer{background:var(--navy);color:#e9ecf3;padding:80px 0 0;font-size:16px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand{color:#fff;margin-bottom:14px}
+  footer .brand-mark{width:36px;height:36px;font-size:18px}
+  footer h5{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);margin-bottom:16px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+  footer ul a{color:#e9ecf3;font-size:16px}
+  footer ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  footer .tagline{font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;margin-bottom:12px}
+  footer .mail{font-size:16px;color:#e9ecf3;margin-top:14px;display:block}
+  .newsletter{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:16px}
+  .newsletter input::placeholder{color:#c9cfdd}
+  .newsletter input:focus{outline:none;border-color:var(--peach)}
+  .newsletter .btn{padding:13px 22px;font-size:15px}
+  .newsletter-msg{font-size:15px;color:#fff;margin-top:10px;min-height:22px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 32px;font-size:15px;color:#c9cfdd}
+  .foot-bottom nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-bottom a:hover{color:#fff}
+
+  @media (max-width:1024px){
+    .ga-gallery-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .menu,.nav-right .register,.nav-right .btn{display:none}
+    .menu-toggle{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:24px;right:24px;background:var(--navy);padding:24px;border-radius:16px;gap:18px;box-shadow:var(--shadow)}
+    .ga-gallery-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="../Home/index.html" class="brand" aria-label="Give-AID home">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      give<span style="font-style:italic">aid.</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="../Home/index.html">Home</a></li>
+      <li><a href="../Donation/create.html">Donate</a></li>
+      <li><a href="../Program/index.html">Programs</a></li>
+      <li><a href="../Home/index.html#help">Help Centre</a></li>
+      <li><a href="../Home/about.html">About Us</a></li>
+      <li><a href="../Partner/index.html">Our Partners</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../Friend/invite.html" class="register">Register</a>
+      <a href="../Donation/create.html" class="btn btn-primary">Donate</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="ga-page">
+  <div class="ga-hero-banner">
+    <div>
+      <span class="eyebrow">Moments in the field</span>
+      <h1>Community gallery</h1>
+      <p class="lead">Snapshots from reading rooms, neighborhood health drives, and youth workshops led by our partner NGOs.</p>
+    </div>
+    <div>
+      <a href="../Program/index.html" class="btn btn-outline">
+        <i class="bi bi-calendar-event"></i> Upcoming programs
+      </a>
+    </div>
+  </div>
+
+  <div class="ga-filter-bar">
+    <div class="ga-filter-pills" role="group" aria-label="Filter gallery by theme">
+      <button type="button" class="ga-filter-pill active" data-filter="all">All moments</button>
+      <button type="button" class="ga-filter-pill" data-filter="Education">Education</button>
+      <button type="button" class="ga-filter-pill" data-filter="Health">Health</button>
+      <button type="button" class="ga-filter-pill" data-filter="Youth">Youth</button>
+      <button type="button" class="ga-filter-pill" data-filter="Volunteers">Volunteers</button>
+    </div>
+    <div class="text-muted small">Showing <strong id="visibleCount">6</strong> photos</div>
+  </div>
+
+  <div class="ga-gallery-grid" id="galleryGrid">
+    <article class="ga-photo-card" data-category="Education" tabindex="0">
+      <div class="ga-photo-frame">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Children reading together in a classroom" loading="lazy">
+        <span class="ga-photo-tag">Education</span>
+        <span class="ga-photo-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+      </div>
+      <div class="ga-photo-body">
+        <div class="ga-photo-meta">Lashkar Learning Room · Karachi</div>
+        <h2 class="ga-photo-title">Afternoon story circle</h2>
+        <p class="ga-photo-caption">Students practicing reading aloud with bilingual picture books funded by community donors.</p>
+      </div>
+    </article>
+
+    <article class="ga-photo-card" data-category="Health" tabindex="0">
+      <div class="ga-photo-frame">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" alt="Health worker helping a community member" loading="lazy">
+        <span class="ga-photo-tag">Health</span>
+        <span class="ga-photo-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+      </div>
+      <div class="ga-photo-body">
+        <div class="ga-photo-meta">Riverside Community Centre · Hyderabad</div>
+        <h2 class="ga-photo-title">Neighborhood wellness check</h2>
+        <p class="ga-photo-caption">Local nurses and volunteers offering routine blood pressure and maternal health consultations.</p>
+      </div>
+    </article>
+
+    <article class="ga-photo-card" data-category="Volunteers" tabindex="0">
+      <div class="ga-photo-frame">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80" alt="Volunteers organizing community aid packages together" loading="lazy">
+        <span class="ga-photo-tag">Volunteers</span>
+        <span class="ga-photo-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+      </div>
+      <div class="ga-photo-body">
+        <div class="ga-photo-meta">Open Door Collective · Lahore</div>
+        <h2 class="ga-photo-title">Packing winter supply kits</h2>
+        <p class="ga-photo-caption">Neighbors sorting warm blankets and pantry staples ahead of seasonal home visits.</p>
+      </div>
+    </article>
+
+    <article class="ga-photo-card" data-category="Youth" tabindex="0">
+      <div class="ga-photo-frame">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="Young people gathered in a community space" loading="lazy">
+        <span class="ga-photo-tag">Youth</span>
+        <span class="ga-photo-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+      </div>
+      <div class="ga-photo-body">
+        <div class="ga-photo-meta">Amani Youth Hall · Lahore</div>
+        <h2 class="ga-photo-title">Peer mentorship meetup</h2>
+        <p class="ga-photo-caption">Weekend career and digital skills session hosted by older students for local teenagers.</p>
+      </div>
+    </article>
+
+    <article class="ga-photo-card" data-category="Education" tabindex="0">
+      <div class="ga-photo-frame">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80" alt="Students smiling at school" loading="lazy">
+        <span class="ga-photo-tag">Education</span>
+        <span class="ga-photo-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+      </div>
+      <div class="ga-photo-body">
+        <div class="ga-photo-meta">Amani Learning Circle · Karachi</div>
+        <h2 class="ga-photo-title">New school term welcome</h2>
+        <p class="ga-photo-caption">First day of classes with freshly stocked notebooks, pencils, and classroom desks.</p>
+      </div>
+    </article>
+
+    <article class="ga-photo-card" data-category="Health" tabindex="0">
+      <div class="ga-photo-frame">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80" alt="Community health checkup" loading="lazy">
+        <span class="ga-photo-tag">Health</span>
+        <span class="ga-photo-expand" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+      </div>
+      <div class="ga-photo-body">
+        <div class="ga-photo-meta">Neighbourhood Health Network · Hyderabad</div>
+        <h2 class="ga-photo-title">Mobile clinic morning</h2>
+        <p class="ga-photo-caption">Bringing basic diagnostics and medicine refills directly to families on the outskirts.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="ga-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="ga-lightbox-inner">
+    <img src="" alt="" class="ga-lightbox-img" id="lbImg">
+    <div class="ga-lightbox-foot">
+      <div>
+        <div class="small text-muted" id="lbMeta"></div>
+        <h3 class="h5 mb-1" style="font-family:var(--serif);font-weight:700" id="lbTitle"></h3>
+        <p class="small text-muted mb-0" id="lbCaption"></p>
+      </div>
+      <button type="button" class="btn btn-outline py-2 px-3" id="lbClose">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer id="help">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="../Home/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          give<span style="font-style:italic">aid.</span>
+        </a>
+        <p class="tagline" style="margin-top:14px">When people come together, good work travels further.</p>
+        <a class="mail" href="mailto:hello@give-aid.example">hello@give-aid.example</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="../DonationCause/index.html">Find a cause</a></li>
+          <li><a href="../Program/index.html">Programs &amp; gallery</a></li>
+          <li><a href="../Partner/index.html">Partner NGOs</a></li>
+          <li><a href="../Home/about.html">About Give-AID</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get involved</h5>
+        <ul>
+          <li><a href="../Friend/invite.html">Register your interest</a></li>
+          <li><a href="../Home/index.html#help">Help Centre</a></li>
+          <li><a href="../Friend/invite.html">Invite someone by email</a></li>
+          <li><a href="../Friend/invite.html">Copy invitation link</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stay in touch</h5>
+        <form class="newsletter" id="newsletter">
+          <label for="nlEmail" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="nlEmail" placeholder="Your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <div class="newsletter-msg" id="nlMsg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Give-AID. Donations are processed securely.</span>
+      <nav>
+        <a href="../Contact/create.html">Contact</a>
+        <a href="../Home/privacy.html">Privacy</a>
+        <a href="../Home/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const pills = document.querySelectorAll('.ga-filter-pill');
+  const cards = document.querySelectorAll('.ga-photo-card');
+  const countEl = document.getElementById('visibleCount');
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      countEl.textContent = visible;
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbMeta = document.getElementById('lbMeta');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbCaption = document.getElementById('lbCaption');
+
+  cards.forEach(card => {
+    const openCard = () => {
+      const img = card.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbMeta.textContent = card.querySelector('.ga-photo-meta').textContent;
+      lbTitle.textContent = card.querySelector('.ga-photo-title').textContent;
+      lbCaption.textContent = card.querySelector('.ga-photo-caption').textContent;
+      lightbox.classList.add('open');
+    };
+    card.addEventListener('click', openCard);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); } });
+  });
+
+  document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('nlMsg').textContent = 'Thank you. You’re on the list.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

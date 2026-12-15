@@ -1,0 +1,279 @@
+@model IEnumerable<NGO.Models.ContactQuery>
+@{
+    ViewData["Title"] = "My queries";
+    var queries = Model.ToList();
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --cream: #f7f5ef;
+        --sand: #efe6cf;
+        --paper: #fffdf8;
+        --ink: #1b2a47;
+        --navy: #1b2a47;
+        --terra: #c2472f;
+        --terra-hover: #a93b25;
+        --peach: #f4a68c;
+        --teal: #2f7f73;
+        --muted: #4f5668;
+        --line: #e4dccb;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(27, 42, 71, .08);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+        background-color: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+    }
+
+    .ga-queries-page {
+        max-width: 1100px;
+        margin: 2rem auto 4rem;
+        padding: 0 1rem;
+    }
+
+    .ga-hero-banner {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2.25rem 2.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1.5rem;
+    }
+
+    .ga-eyebrow {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--terra);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: var(--terra);
+    }
+
+    .ga-title {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+        margin-bottom: 0;
+        max-width: 580px;
+    }
+
+    .ga-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        background: var(--terra);
+        color: #fff;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .ga-btn-primary:hover {
+        background: var(--terra-hover);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .ga-alert-success {
+        background-color: #ebf6f4;
+        border: 1px solid #b8dfd9;
+        color: #1c544b;
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+    }
+
+    .ga-panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .ga-table {
+        margin-bottom: 0;
+        color: var(--ink);
+    }
+
+    .ga-table thead th {
+        background: var(--sand);
+        color: var(--ink);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 1.5rem;
+    }
+
+    .ga-table tbody td {
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+    }
+
+    .ga-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .ga-table tbody tr:hover {
+        background-color: rgba(239, 230, 207, 0.3);
+    }
+
+    .ga-cell-title {
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .ga-badge {
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .ga-badge-resolved {
+        background: #e1f2ef;
+        color: var(--teal);
+    }
+
+    .ga-badge-open {
+        background: #fcebe6;
+        color: var(--terra);
+    }
+
+    .ga-reply-text {
+        color: var(--ink);
+        line-height: 1.55;
+    }
+
+    .ga-reply-empty {
+        color: var(--muted);
+        font-style: italic;
+    }
+
+    .ga-empty {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 3.75rem 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        box-shadow: var(--shadow);
+    }
+
+    .ga-empty i {
+        font-size: 2.3rem;
+        color: var(--terra);
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+</style>
+
+<div class="ga-queries-page">
+    <div class="ga-hero-banner">
+        <div>
+            <p class="ga-eyebrow">Your account</p>
+            <h1 class="ga-title">My queries</h1>
+            <p class="ga-lead">Questions you have sent to the Give-AID administrator and the replies received.</p>
+        </div>
+        <div>
+            <a asp-controller="Contact" asp-action="Create" class="ga-btn-primary">
+                <i class="bi bi-plus-lg"></i> New query
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["StatusMessage"] is string message)
+    {
+        <div class="ga-alert-success" role="status"><i class="bi bi-check-circle me-2"></i>@message</div>
+    }
+
+    @if (!queries.Any())
+    {
+        <div class="ga-empty">
+            <i class="bi bi-chat-left-text"></i>
+            <h2 class="h5" style="font-family: var(--serif); color: var(--ink);">No questions raised yet</h2>
+            <p class="mb-3">You have not raised any queries yet.</p>
+            <a asp-controller="Contact" asp-action="Create" class="ga-btn-primary">Ask a question →</a>
+        </div>
+    }
+    else
+    {
+        <div class="ga-panel">
+            <div class="table-responsive">
+                <table class="table ga-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Sent</th>
+                            <th>Status</th>
+                            <th>Admin reply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in queries)
+                    {
+                        <tr>
+                            <td><span class="ga-cell-title">@item.Subject</span></td>
+                            <td class="text-muted text-nowrap">@item.CreatedAt.ToLocalTime().ToString("d")</td>
+                            <td>
+                                <span class="ga-badge @(item.IsResolved ? "ga-badge-resolved" : "ga-badge-open")">
+                                    @(item.IsResolved ? "Resolved" : "Open")
+                                </span>
+                            </td>
+                            <td>
+                                @if (string.IsNullOrWhiteSpace(item.AdminReply))
+                                {
+                                    <span class="ga-reply-empty">No reply yet</span>
+                                }
+                                else
+                                {
+                                    <span class="ga-reply-text">@item.AdminReply</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

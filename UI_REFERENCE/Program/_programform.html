@@ -1,0 +1,54 @@
+<!-- Partial: Program/_programform.html -->
+<div class="ga-program-form-partial">
+  <div class="row g-3">
+    <div class="col-md-8">
+      <label for="progTitle" class="ga-label">Program title</label>
+      <input id="progTitle" name="Title" class="ga-field" placeholder="e.g. Weekend Reading Morning" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="progCategory" class="ga-label">Category</label>
+      <select id="progCategory" name="Category" class="ga-select" required>
+        <option value="Education">Education</option>
+        <option value="Health">Health</option>
+        <option value="Youth">Youth</option>
+        <option value="Volunteers">Volunteers</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="progNgo" class="ga-label">Hosting NGO</label>
+      <select id="progNgo" name="NgoId" class="ga-select" required>
+        <option value="1">Amani Learning Circle</option>
+        <option value="2">Neighbourhood Health Network</option>
+        <option value="3">Open Door Collective</option>
+        <option value="4">Roshni Youth Studio</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="progVenue" class="ga-label">Venue &amp; city</label>
+      <input id="progVenue" name="Location" class="ga-field" placeholder="e.g. Lashkar Learning Room, Karachi" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="progDate" class="ga-label">Event date</label>
+      <input id="progDate" name="EventDate" type="date" class="ga-field" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="progTime" class="ga-label">Start time</label>
+      <input id="progTime" name="StartTime" type="time" value="10:00" class="ga-field" required>
+    </div>
+
+    <div class="col-md-4">
+      <label for="progCapacity" class="ga-label">Volunteer capacity</label>
+      <input id="progCapacity" name="Capacity" type="number" min="1" value="25" class="ga-field" required>
+    </div>
+
+    <div class="col-12">
+      <label for="progDesc" class="ga-label">Program overview &amp; activities</label>
+      <textarea id="progDesc" name="Description" rows="4" class="ga-textarea" placeholder="Describe what volunteers will do, what to bring, and who is hosting..." required></textarea>
+    </div>
+  </div>
+</div>

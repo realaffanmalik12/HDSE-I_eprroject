@@ -1,0 +1,384 @@
+@model IEnumerable<NGO.Models.ContactQuery>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Manage queries";
+    var queries = Model.ToList();
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --cream: #f7f5ef;
+        --sand: #efe6cf;
+        --paper: #fffdf8;
+        --ink: #1b2a47;
+        --navy: #1b2a47;
+        --terra: #c2472f;
+        --terra-hover: #a93b25;
+        --peach: #f4a68c;
+        --teal: #2f7f73;
+        --muted: #4f5668;
+        --line: #e4dccb;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(27, 42, 71, .08);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .ga-contact-wrap {
+        font-family: var(--sans);
+        color: var(--ink);
+        background-color: var(--cream);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+    }
+
+    .ga-hero-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 2rem 2.25rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.75rem;
+    }
+
+    .ga-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem 0;
+        font-size: 0.875rem;
+        color: var(--muted);
+        gap: 0.5rem;
+    }
+
+    .ga-breadcrumb a {
+        color: var(--terra);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .ga-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .ga-eyebrow {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--terra);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: var(--terra);
+    }
+
+    .ga-title {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(28px, 3.5vw, 38px);
+        color: var(--ink);
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+    }
+
+    .ga-lead {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 650px;
+        margin-bottom: 0;
+    }
+
+    .ga-alert-success {
+        background-color: #ebf6f4;
+        border: 1px solid #b8dfd9;
+        color: #1c544b;
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+    }
+
+    .ga-panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .ga-panel-toolbar {
+        padding: 1.1rem 1.5rem;
+        background: var(--sand);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .ga-filter-group {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .ga-chip {
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .ga-chip.active, .ga-chip:hover {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+    }
+
+    .ga-search-input {
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        padding: 0.45rem 1.1rem;
+        font-size: 0.9rem;
+        background: var(--paper);
+        color: var(--ink);
+        min-width: 240px;
+    }
+
+    .ga-search-input:focus {
+        outline: none;
+        border-color: var(--teal);
+    }
+
+    .ga-table {
+        margin-bottom: 0;
+        color: var(--ink);
+    }
+
+    .ga-table thead th {
+        background: var(--paper);
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 1.5rem;
+    }
+
+    .ga-table tbody td {
+        padding: 1.15rem 1.5rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+    }
+
+    .ga-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .ga-table tbody tr:hover {
+        background-color: rgba(239, 230, 207, 0.35);
+    }
+
+    .ga-cell-title {
+        display: block;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .ga-cell-sub {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+
+    .ga-badge {
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+    }
+
+    .ga-badge-resolved {
+        background: #e1f2ef;
+        color: var(--teal);
+    }
+
+    .ga-badge-open {
+        background: #fcebe6;
+        color: var(--terra);
+    }
+
+    .ga-btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        border: 1.5px solid var(--ink);
+        color: var(--ink);
+        background: transparent;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .ga-btn-action:hover {
+        background: var(--ink);
+        color: #fff;
+    }
+
+    .ga-empty {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 3.5rem 1.5rem;
+        text-align: center;
+        color: var(--muted);
+        box-shadow: var(--shadow);
+    }
+
+    .ga-empty i {
+        font-size: 2.25rem;
+        color: var(--terra);
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+</style>
+
+<div class="ga-contact-wrap">
+    <div class="ga-hero-card">
+        <nav aria-label="breadcrumb">
+            <ol class="ga-breadcrumb">
+                <li><a asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">Queries</li>
+            </ol>
+        </nav>
+        <p class="ga-eyebrow">Admin</p>
+        <h1 class="ga-title">Member queries</h1>
+        <p class="ga-lead">Read and answer questions from members. The reply appears in the member's account — no email is sent.</p>
+    </div>
+
+    @if (TempData["StatusMessage"] is string message)
+    {
+        <div class="ga-alert-success" role="status"><i class="bi bi-check-circle me-2"></i>@message</div>
+    }
+
+    @if (!queries.Any())
+    {
+        <div class="ga-empty">
+            <i class="bi bi-inbox"></i>
+            <h2 class="h5" style="font-family: var(--serif); color: var(--ink);">No queries yet</h2>
+            <p class="mb-0">There are no contact queries yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="ga-panel">
+            <div class="ga-panel-toolbar">
+                <div class="ga-filter-group" role="group" aria-label="Filter queries by status">
+                    <button type="button" class="ga-chip active" data-filter="all">All (@queries.Count)</button>
+                    <button type="button" class="ga-chip" data-filter="open">Open (@queries.Count(q => !q.IsResolved))</button>
+                    <button type="button" class="ga-chip" data-filter="resolved">Resolved (@queries.Count(q => q.IsResolved))</button>
+                </div>
+                <input type="search" id="querySearchInput" class="ga-search-input" placeholder="Search member or subject…" aria-label="Search queries" />
+            </div>
+
+            <div class="table-responsive">
+                <table class="table ga-table align-middle" id="adminQueriesTable">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Subject</th>
+                            <th>Received</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in queries)
+                    {
+                        var statusKey = item.IsResolved ? "resolved" : "open";
+                        <tr data-status="@statusKey">
+                            <td>
+                                <span class="ga-cell-title">@item.SenderName</span>
+                                <span class="ga-cell-sub">@item.Email</span>
+                            </td>
+                            <td class="fw-medium">@item.Subject</td>
+                            <td class="text-muted">@item.CreatedAt.ToLocalTime().ToString("d")</td>
+                            <td>
+                                <span class="ga-badge @(item.IsResolved ? "ga-badge-resolved" : "ga-badge-open")">
+                                    @(item.IsResolved ? "Resolved" : "Open")
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Reply" asp-route-id="@item.Id" class="ga-btn-action">
+                                    <i class="bi bi-reply"></i> View / reply
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    (function () {
+        const chips = document.querySelectorAll('.ga-chip[data-filter]');
+        const searchInput = document.getElementById('querySearchInput');
+        const rows = document.querySelectorAll('#adminQueriesTable tbody tr');
+        if (!rows.length) return;
+
+        let activeFilter = 'all';
+
+        function applyFilters() {
+            const term = (searchInput ? searchInput.value : '').toLowerCase().trim();
+            rows.forEach(row => {
+                const status = row.getAttribute('data-status');
+                const text = row.textContent.toLowerCase();
+                const matchesStatus = activeFilter === 'all' || status === activeFilter;
+                const matchesText = !term || text.includes(term);
+                row.style.display = (matchesStatus && matchesText) ? '' : 'none';
+            });
+        }
+
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                activeFilter = chip.getAttribute('data-filter');
+                applyFilters();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+        }
+    })();
+</script>

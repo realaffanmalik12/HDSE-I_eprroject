@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGO Directory — Give-AID</title>
+<meta name="theme-color" content="#f7f5ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f5ef;
+    --sand:#efe6cf;
+    --paper:#fffdf8;
+    --ink:#1b2a47;
+    --navy:#1b2a47;
+    --terra:#c2472f;
+    --terra-hover:#a93b25;
+    --peach:#f4a68c;
+    --teal:#2f7f73;
+    --muted:#4f5668;
+    --line:#e4dccb;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(27,42,71,.08);
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s;font-family:var(--sans)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-hover);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Header (Matched to index.html) */
+  header.site{background:var(--navy);padding:22px 0;position:relative;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:24px;color:#fff}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--terra);font-size:20px}
+  .menu{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .menu a{color:#fff;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+  .menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--peach)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-right .register{color:#fff;font-weight:600;font-size:16px}
+  .nav-right .register:hover{text-decoration:underline;text-underline-offset:4px}
+  .nav-right .btn{padding:11px 20px;font-size:15px}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* Page Content */
+  .ga-page{max-width:1200px;margin:2.75rem auto 4.5rem;padding:0 24px}
+  .eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--terra)}
+
+  .ga-hero-banner{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:2.5rem;box-shadow:var(--shadow);margin-bottom:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+  .ga-hero-banner h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4vw,46px);line-height:1.15;margin-bottom:10px}
+  .ga-hero-banner p.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+
+  .ga-filter-bar{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2.25rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+  .ga-search-wrap{position:relative;flex:1 1 280px;max-width:380px}
+  .ga-search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .ga-search-input{width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;background:#fff;color:var(--ink)}
+  .ga-search-input:focus{border-color:var(--ink);outline:none}
+
+  .ga-ngo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ga-ngo-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+  .ga-ngo-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(27,42,71,.12)}
+  .ga-ngo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:1rem}
+  .ga-ngo-monogram{width:48px;height:48px;border-radius:14px;background:var(--sand);color:var(--terra);font-family:var(--serif);font-weight:700;font-size:1.2rem;display:grid;place-items:center;flex-shrink:0}
+  .ga-verified-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#e1f2ef;color:#1c544b;font-size:12px;font-weight:700}
+  .ga-ngo-card h2{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-bottom:4px;line-height:1.25}
+  .ga-ngo-meta{font-size:14px;color:var(--muted);margin-bottom:.85rem}
+  .ga-ngo-desc{font-size:15px;color:var(--muted);margin-bottom:1.25rem;flex:1}
+  .ga-ngo-stats{display:flex;gap:16px;padding-top:.9rem;margin-bottom:1.15rem;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .ga-ngo-stats strong{color:var(--ink)}
+
+  /* Footer (Matched to index.html) */
+  footer{background:var(--navy);color:#e9ecf3;padding:80px 0 0;font-size:16px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand{color:#fff;margin-bottom:14px}
+  footer .brand-mark{width:36px;height:36px;font-size:18px}
+  footer h5{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);margin-bottom:16px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+  footer ul a{color:#e9ecf3;font-size:16px}
+  footer ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  footer .tagline{font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;margin-bottom:12px}
+  footer .mail{font-size:16px;color:#e9ecf3;margin-top:14px;display:block}
+  .newsletter{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:16px}
+  .newsletter input::placeholder{color:#c9cfdd}
+  .newsletter input:focus{outline:none;border-color:var(--peach)}
+  .newsletter .btn{padding:13px 22px;font-size:15px}
+  .newsletter-msg{font-size:15px;color:#fff;margin-top:10px;min-height:22px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 32px;font-size:15px;color:#c9cfdd}
+  .foot-bottom nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-bottom a:hover{color:#fff}
+
+  @media (max-width:1024px){
+    .ga-ngo-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .menu,.nav-right .register,.nav-right .btn{display:none}
+    .menu-toggle{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:24px;right:24px;background:var(--navy);padding:24px;border-radius:16px;gap:18px;box-shadow:var(--shadow)}
+    .ga-ngo-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="../Home/index.html" class="brand" aria-label="Give-AID home">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      give<span style="font-style:italic">aid.</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="../Home/index.html">Home</a></li>
+      <li><a href="../Donation/create.html">Donate</a></li>
+      <li><a href="../Program/index.html">Programs</a></li>
+      <li><a href="../Home/index.html#help">Help Centre</a></li>
+      <li><a href="../Home/about.html">About Us</a></li>
+      <li><a href="../Partner/index.html">Our Partners</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../Friend/invite.html" class="register">Register</a>
+      <a href="../Donation/create.html" class="btn btn-primary">Donate</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="ga-page">
+  <div class="ga-hero-banner">
+    <div>
+      <span class="eyebrow">Community organizations</span>
+      <h1>Registered NGOs</h1>
+      <p class="lead">Grassroots organizations running neighborhood reading rooms, mobile clinics, youth mentorship, and elder care across our network.</p>
+    </div>
+    <div>
+      <a href="create.html" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Register an NGO
+      </a>
+    </div>
+  </div>
+
+  <div class="ga-filter-bar">
+    <div class="ga-search-wrap">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" id="ngoSearch" class="ga-search-input" placeholder="Search NGOs by name, city, or focus...">
+    </div>
+    <div class="text-muted small">Showing <strong id="visibleCount">6</strong> organizations</div>
+  </div>
+
+  <div class="ga-ngo-grid" id="ngoGrid">
+    <article class="ga-ngo-card" data-search="amani learning circle karachi education children">
+      <div class="ga-ngo-top">
+        <div class="ga-ngo-monogram">AL</div>
+        <span class="ga-verified-pill"><i class="bi bi-patch-check-fill"></i> Verified</span>
+      </div>
+      <h2>Amani Learning Circle</h2>
+      <div class="ga-ngo-meta"><i class="bi bi-geo-alt"></i> Karachi · Education</div>
+      <p class="ga-ngo-desc">Provides bilingual storybooks, stationery kits, and after-school tutoring for primary students in underserved neighborhoods.</p>
+      <div class="ga-ngo-stats">
+        <span><strong>3</strong> active causes</span>
+        <span><strong>$12,480</strong> raised</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="details.html" class="btn btn-outline py-2 px-3 flex-grow-1 justify-content-center" style="font-size:15px;">View profile</a>
+        <a href="../Donation/create.html" class="btn btn-primary py-2 px-3" style="font-size:15px;">Donate</a>
+      </div>
+    </article>
+
+    <article class="ga-ngo-card" data-search="neighbourhood health network hyderabad health mobile clinic">
+      <div class="ga-ngo-top">
+        <div class="ga-ngo-monogram">NH</div>
+        <span class="ga-verified-pill"><i class="bi bi-patch-check-fill"></i> Verified</span>
+      </div>
+      <h2>Neighbourhood Health Network</h2>
+      <div class="ga-ngo-meta"><i class="bi bi-geo-alt"></i> Hyderabad · Health</div>
+      <p class="ga-ngo-desc">Operates weekly mobile medical vans offering free checkups, maternal consultations, and essential medicine refills.</p>
+      <div class="ga-ngo-stats">
+        <span><strong>2</strong> active causes</span>
+        <span><strong>$9,650</strong> raised</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="details.html" class="btn btn-outline py-2 px-3 flex-grow-1 justify-content-center" style="font-size:15px;">View profile</a>
+        <a href="../Donation/create.html" class="btn btn-primary py-2 px-3" style="font-size:15px;">Donate</a>
+      </div>
+    </article>
+
+    <article class="ga-ngo-card" data-search="open door collective lahore seniors housing care">
+      <div class="ga-ngo-top">
+        <div class="ga-ngo-monogram">OD</div>
+        <span class="ga-verified-pill"><i class="bi bi-patch-check-fill"></i> Verified</span>
+      </div>
+      <h2>Open Door Collective</h2>
+      <div class="ga-ngo-meta"><i class="bi bi-geo-alt"></i> Lahore · Elder Care</div>
+      <p class="ga-ngo-desc">Coordinates volunteer home visits, warm winter supply kits, and mobility support for older adults living alone.</p>
+      <div class="ga-ngo-stats">
+        <span><strong>2</strong> active causes</span>
+        <span><strong>$7,340</strong> raised</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="details.html" class="btn btn-outline py-2 px-3 flex-grow-1 justify-content-center" style="font-size:15px;">View profile</a>
+        <a href="../Donation/create.html" class="btn btn-primary py-2 px-3" style="font-size:15px;">Donate</a>
+      </div>
+    </article>
+
+    <article class="ga-ngo-card" data-search="roshni youth studio islamabad youth skills mentorship">
+      <div class="ga-ngo-top">
+        <div class="ga-ngo-monogram">RY</div>
+        <span class="ga-verified-pill"><i class="bi bi-patch-check-fill"></i> Verified</span>
+      </div>
+      <h2>Roshni Youth Studio</h2>
+      <div class="ga-ngo-meta"><i class="bi bi-geo-alt"></i> Islamabad · Youth</div>
+      <p class="ga-ngo-desc">Runs weekend computer labs, peer career mentorship, and creative workshops for first-generation college applicants.</p>
+      <div class="ga-ngo-stats">
+        <span><strong>2</strong> active causes</span>
+        <span><strong>$4,950</strong> raised</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="details.html" class="btn btn-outline py-2 px-3 flex-grow-1 justify-content-center" style="font-size:15px;">View profile</a>
+        <a href="../Donation/create.html" class="btn btn-primary py-2 px-3" style="font-size:15px;">Donate</a>
+      </div>
+    </article>
+
+    <article class="ga-ngo-card" data-search="green lane pantry rawalpindi food security nutrition">
+      <div class="ga-ngo-top">
+        <div class="ga-ngo-monogram">GL</div>
+        <span class="ga-verified-pill"><i class="bi bi-patch-check-fill"></i> Verified</span>
+      </div>
+      <h2>Green Lane Community Pantry</h2>
+      <div class="ga-ngo-meta"><i class="bi bi-geo-alt"></i> Rawalpindi · Food Security</div>
+      <p class="ga-ngo-desc">Distributes fresh produce boxes and dry ration staples to daily-wage households through neighborhood volunteer hubs.</p>
+      <div class="ga-ngo-stats">
+        <span><strong>1</strong> active cause</span>
+        <span><strong>$6,120</strong> raised</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="details.html" class="btn btn-outline py-2 px-3 flex-grow-1 justify-content-center" style="font-size:15px;">View profile</a>
+        <a href="../Donation/create.html" class="btn btn-primary py-2 px-3" style="font-size:15px;">Donate</a>
+      </div>
+    </article>
+
+    <article class="ga-ngo-card" data-search="saaf pani initiative sukkur clean water sanitation">
+      <div class="ga-ngo-top">
+        <div class="ga-ngo-monogram">SP</div>
+        <span class="ga-verified-pill"><i class="bi bi-patch-check-fill"></i> Verified</span>
+      </div>
+      <h2>Saaf Pani Initiative</h2>
+      <div class="ga-ngo-meta"><i class="bi bi-geo-alt"></i> Sukkur · Clean Water</div>
+      <p class="ga-ngo-desc">Installs and maintains solar-powered community water filtration units in rural schools and village centers.</p>
+      <div class="ga-ngo-stats">
+        <span><strong>2</strong> active causes</span>
+        <span><strong>$8,890</strong> raised</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="details.html" class="btn btn-outline py-2 px-3 flex-grow-1 justify-content-center" style="font-size:15px;">View profile</a>
+        <a href="../Donation/create.html" class="btn btn-primary py-2 px-3" style="font-size:15px;">Donate</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="help">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="../Home/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          give<span style="font-style:italic">aid.</span>
+        </a>
+        <p class="tagline" style="margin-top:14px">When people come together, good work travels further.</p>
+        <a class="mail" href="mailto:hello@give-aid.example">hello@give-aid.example</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="../DonationCause/index.html">Find a cause</a></li>
+          <li><a href="../Program/index.html">Programs &amp; gallery</a></li>
+          <li><a href="../Partner/index.html">Partner NGOs</a></li>
+          <li><a href="../Home/about.html">About Give-AID</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get involved</h5>
+        <ul>
+          <li><a href="../Friend/invite.html">Register your interest</a></li>
+          <li><a href="../Home/index.html#help">Help Centre</a></li>
+          <li><a href="../Friend/invite.html">Invite someone by email</a></li>
+          <li><a href="../Friend/invite.html">Copy invitation link</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stay in touch</h5>
+        <form class="newsletter" id="newsletter">
+          <label for="nlEmail" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="nlEmail" placeholder="Your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <div class="newsletter-msg" id="nlMsg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Give-AID. Donations are processed securely.</span>
+      <nav>
+        <a href="../Contact/create.html">Contact</a>
+        <a href="../Home/privacy.html">Privacy</a>
+        <a href="../Home/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const searchInput = document.getElementById('ngoSearch');
+  const cards = document.querySelectorAll('.ga-ngo-card');
+  const countEl = document.getElementById('visibleCount');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const hay = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+      const match = !q || hay.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    countEl.textContent = visible;
+  });
+
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('nlMsg').textContent = 'Thank you. You’re on the list.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

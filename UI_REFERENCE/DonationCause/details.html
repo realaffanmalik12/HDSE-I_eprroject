@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Fair Start in Learning — Give-AID</title>
+<meta name="theme-color" content="#f7f5ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f5ef;
+    --sand:#efe6cf;
+    --paper:#fffdf8;
+    --ink:#1b2a47;
+    --navy:#1b2a47;
+    --terra:#c2472f;
+    --terra-hover:#a93b25;
+    --peach:#f4a68c;
+    --teal:#2f7f73;
+    --muted:#4f5668;
+    --line:#e4dccb;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(27,42,71,.08);
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s;font-family:var(--sans)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-hover);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Header (Matched to index.html) */
+  header.site{background:var(--navy);padding:22px 0;position:relative;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:24px;color:#fff}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--terra);font-size:20px}
+  .menu{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .menu a{color:#fff;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+  .menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--peach)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-right .register{color:#fff;font-weight:600;font-size:16px}
+  .nav-right .register:hover{text-decoration:underline;text-underline-offset:4px}
+  .nav-right .btn{padding:11px 20px;font-size:15px}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* Page Content */
+  .ga-page{max-width:1160px;margin:2.5rem auto 4.5rem;padding:0 24px}
+  .ga-breadcrumb{display:flex;list-style:none;padding:0;margin:0 0 1.25rem 0;font-size:15px;color:var(--muted);gap:8px;flex-wrap:wrap}
+  .ga-breadcrumb a{color:var(--terra);font-weight:600}
+  .ga-breadcrumb a:hover{text-decoration:underline}
+
+  .ga-detail-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:start}
+  .ga-story-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .ga-story-hero{height:380px;position:relative;background:var(--navy)}
+  .ga-story-hero img{width:100%;height:100%;object-fit:cover}
+  .ga-story-tag{position:absolute;top:20px;left:20px;background:#fff;color:var(--ink);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .ga-story-body{padding:2.25rem 2.5rem}
+  .ga-story-loc{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .ga-story-body h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1.15;margin-bottom:16px}
+  .ga-story-body p{color:var(--muted);font-size:17px;margin-bottom:1.25rem}
+
+  .ga-impact-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.75rem 0}
+  .ga-impact-item{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .ga-impact-item strong{display:block;font-family:var(--serif);font-size:20px;color:var(--terra);margin-bottom:2px}
+  .ga-impact-item span{font-size:14px;color:var(--muted)}
+
+  .ga-partner-box{background:var(--sand);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:1.5rem}
+  .ga-partner-mark{width:46px;height:46px;border-radius:12px;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;flex-shrink:0}
+
+  /* Sticky Donation Sidebar */
+  .ga-donate-box{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:2rem;box-shadow:var(--shadow);position:sticky;top:24px}
+  .ga-raised-num{font-family:var(--serif);font-size:36px;font-weight:700;color:var(--ink);line-height:1.1}
+  .ga-goal-text{font-size:15px;color:var(--muted);margin:6px 0 14px}
+  .ga-progress-track{height:10px;background:var(--sand);border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .ga-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),#4aa496);border-radius:999px}
+  .ga-meta-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+
+  .ga-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .ga-chip{padding:11px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer;font-family:var(--sans);color:var(--ink);text-align:center}
+  .ga-chip:hover{border-color:var(--ink)}
+  .ga-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .ga-recent-donors{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .ga-recent-donors h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+  .ga-donor-item{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .ga-donor-item:last-child{border-bottom:0}
+
+  /* Footer (Matched to index.html) */
+  footer{background:var(--navy);color:#e9ecf3;padding:80px 0 0;font-size:16px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand{color:#fff;margin-bottom:14px}
+  footer .brand-mark{width:36px;height:36px;font-size:18px}
+  footer h5{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);margin-bottom:16px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+  footer ul a{color:#e9ecf3;font-size:16px}
+  footer ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  footer .tagline{font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;margin-bottom:12px}
+  footer .mail{font-size:16px;color:#e9ecf3;margin-top:14px;display:block}
+  .newsletter{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:16px}
+  .newsletter input::placeholder{color:#c9cfdd}
+  .newsletter input:focus{outline:none;border-color:var(--peach)}
+  .newsletter .btn{padding:13px 22px;font-size:15px}
+  .newsletter-msg{font-size:15px;color:#fff;margin-top:10px;min-height:22px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 32px;font-size:15px;color:#c9cfdd}
+  .foot-bottom nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-bottom a:hover{color:#fff}
+
+  @media (max-width:1024px){
+    .ga-detail-grid{grid-template-columns:1fr}
+    .ga-donate-box{position:static}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .menu,.nav-right .register,.nav-right .btn{display:none}
+    .menu-toggle{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:24px;right:24px;background:var(--navy);padding:24px;border-radius:16px;gap:18px;box-shadow:var(--shadow)}
+    .ga-story-hero{height:240px}
+    .ga-impact-list{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="../Home/index.html" class="brand" aria-label="Give-AID home">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      give<span style="font-style:italic">aid.</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="../Home/index.html">Home</a></li>
+      <li><a href="../Donation/create.html">Donate</a></li>
+      <li><a href="../Program/index.html">Programs</a></li>
+      <li><a href="../Home/index.html#help">Help Centre</a></li>
+      <li><a href="../Home/about.html">About Us</a></li>
+      <li><a href="../Partner/index.html">Our Partners</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../Friend/invite.html" class="register">Register</a>
+      <a href="../Donation/create.html" class="btn btn-primary">Donate</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="ga-page">
+  <nav aria-label="breadcrumb">
+    <ol class="ga-breadcrumb">
+      <li><a href="index.html">All causes</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">Children &amp; Education</li>
+    </ol>
+  </nav>
+
+  <div class="ga-detail-grid">
+    <!-- Left Column: Story -->
+    <article class="ga-story-card">
+      <div class="ga-story-hero">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Children reading together in a classroom">
+        <span class="ga-story-tag">Children &amp; Education</span>
+      </div>
+      <div class="ga-story-body">
+        <div class="ga-story-loc"><i class="bi bi-geo-alt-fill" style="color:var(--terra)"></i> Lashkar Learning Room · Karachi</div>
+        <h1>A fair start in learning</h1>
+        <p>Every child deserves a quiet, welcoming room with good books and teachers who have time to listen. In neighborhoods where public classrooms are overcrowded, after-school reading rooms bridge the gap between falling behind and thriving.</p>
+        <p>Your support funds bilingual storybooks, basic stationery kits, solar desk lamps for evening study hours, and stipends for neighborhood educators who mentor students six days a week.</p>
+
+        <div class="ga-impact-list">
+          <div class="ga-impact-item">
+            <strong>$15</strong>
+            <span>Provides a full term of notebooks, pencils, and two storybooks for one child.</span>
+          </div>
+          <div class="ga-impact-item">
+            <strong>$50</strong>
+            <span>Stocks a classroom reading shelf with 20 illustrated books in Urdu and English.</span>
+          </div>
+        </div>
+
+        <div class="ga-partner-box">
+          <div class="d-flex align-items-center gap-3">
+            <div class="ga-partner-mark">AL</div>
+            <div>
+              <div class="small text-muted">Led by partner NGO</div>
+              <div class="fw-bold">Amani Learning Circle</div>
+            </div>
+          </div>
+          <a href="../Partner/index.html" class="btn btn-outline py-2 px-3" style="font-size:14px;">View partner →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Right Column: Sticky Donate Card -->
+    <aside class="ga-donate-box">
+      <div class="ga-raised-num">$12,480</div>
+      <div class="ga-goal-text">raised of <strong>$18,000</strong> goal (69%)</div>
+      <div class="ga-progress-track" role="progressbar" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100">
+        <div class="ga-progress-fill" style="width:69%"></div>
+      </div>
+      <div class="ga-meta-row">
+        <span><strong>318</strong> donors</span>
+        <span><strong>Active</strong> campaign</span>
+      </div>
+
+      <label class="form-label fw-semibold small mb-2">Quick select an amount</label>
+      <div class="ga-chips" role="group" aria-label="Quick donation amounts">
+        <button type="button" class="ga-chip" aria-pressed="false" data-amt="15">$15</button>
+        <button type="button" class="ga-chip" aria-pressed="true" data-amt="50">$50</button>
+        <button type="button" class="ga-chip" aria-pressed="false" data-amt="100">$100</button>
+      </div>
+
+      <a href="../Donation/create.html" id="donateCauseBtn" class="btn btn-primary w-100 justify-content-center mb-2">
+        Donate $50 to this cause →
+      </a>
+      <a href="../Friend/invite.html" class="btn btn-outline w-100 justify-content-center" style="font-size:15px;">
+        <i class="bi bi-share"></i> Share with a friend
+      </a>
+
+      <div class="ga-recent-donors">
+        <h3>Recent supporters</h3>
+        <div class="ga-donor-item">
+          <span><strong>Sana A.</strong> · <span class="text-muted">2h ago</span></span>
+          <span class="fw-bold" style="color:var(--teal)">$100</span>
+        </div>
+        <div class="ga-donor-item">
+          <span><strong>Bilal K.</strong> · <span class="text-muted">1d ago</span></span>
+          <span class="fw-bold" style="color:var(--teal)">$25</span>
+        </div>
+        <div class="ga-donor-item">
+          <span><strong>Anonymous</strong> · <span class="text-muted">2d ago</span></span>
+          <span class="fw-bold" style="color:var(--teal)">$50</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="help">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="../Home/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          give<span style="font-style:italic">aid.</span>
+        </a>
+        <p class="tagline" style="margin-top:14px">When people come together, good work travels further.</p>
+        <a class="mail" href="mailto:hello@give-aid.example">hello@give-aid.example</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="index.html">Find a cause</a></li>
+          <li><a href="../Program/index.html">Programs &amp; gallery</a></li>
+          <li><a href="../Partner/index.html">Partner NGOs</a></li>
+          <li><a href="../Home/about.html">About Give-AID</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get involved</h5>
+        <ul>
+          <li><a href="../Friend/invite.html">Register your interest</a></li>
+          <li><a href="../Home/index.html#help">Help Centre</a></li>
+          <li><a href="../Friend/invite.html">Invite someone by email</a></li>
+          <li><a href="../Friend/invite.html">Copy invitation link</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stay in touch</h5>
+        <form class="newsletter" id="newsletter">
+          <label for="nlEmail" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="nlEmail" placeholder="Your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <div class="newsletter-msg" id="nlMsg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Give-AID. Donations are processed securely.</span>
+      <nav>
+        <a href="../Contact/create.html">Contact</a>
+        <a href="../Home/privacy.html">Privacy</a>
+        <a href="../Home/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const chips = document.querySelectorAll('.ga-chip');
+  const donateBtn = document.getElementById('donateCauseBtn');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+      chip.setAttribute('aria-pressed', 'true');
+      donateBtn.textContent = `Donate $${chip.dataset.amt} to this cause →`;
+    });
+  });
+
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('nlMsg').textContent = 'Thank you. You’re on the list.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

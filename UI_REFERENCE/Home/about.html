@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Give-AID</title>
+<meta name="theme-color" content="#f7f5ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f5ef;
+    --sand:#efe6cf;
+    --paper:#fffdf8;
+    --ink:#1b2a47;
+    --navy:#1b2a47;
+    --terra:#c2472f;
+    --terra-hover:#a93b25;
+    --peach:#f4a68c;
+    --teal:#2f7f73;
+    --muted:#4f5668;
+    --line:#e4dccb;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(27,42,71,.08);
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s;font-family:var(--sans)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-hover);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Header (Matched to index.html) */
+  header.site{background:var(--navy);padding:22px 0;position:relative;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:24px;color:#fff}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--terra);font-size:20px}
+  .menu{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .menu a{color:#fff;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+  .menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--peach)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-right .register{color:#fff;font-weight:600;font-size:16px}
+  .nav-right .register:hover{text-decoration:underline;text-underline-offset:4px}
+  .nav-right .btn{padding:11px 20px;font-size:15px}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* Page Content */
+  .ga-page{max-width:1200px;margin:2.75rem auto 4.5rem;padding:0 24px}
+  .eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--terra)}
+  .h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:700;color:var(--ink)}
+
+  .ga-hero-banner{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:3rem;box-shadow:var(--shadow);margin-bottom:3rem}
+  .ga-hero-banner h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.5vw,52px);line-height:1.12;margin-bottom:16px;max-width:780px}
+  .ga-hero-banner h1 em{font-style:italic;color:var(--terra)}
+  .ga-hero-banner p.lead{color:var(--muted);font-size:19px;max-width:680px;margin:0}
+
+  .ga-story-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin-bottom:4rem}
+  .ga-story-photo{height:440px;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+  .ga-story-photo img{width:100%;height:100%;object-fit:cover}
+  .ga-story-caption{position:absolute;left:20px;bottom:20px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:var(--shadow)}
+  .ga-story-text p{color:var(--muted);font-size:17px;margin-bottom:1.25rem}
+
+  .ga-stats-band{background:var(--navy);color:#fff;border-radius:24px;padding:2.75rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:4rem}
+  .ga-stat strong{display:block;font-family:var(--serif);font-size:38px;color:var(--peach);line-height:1.1;margin-bottom:6px}
+  .ga-stat span{font-size:15px;color:#dbe0ec}
+
+  .ga-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:4rem}
+  .ga-value-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+  .ga-value-icon{width:46px;height:46px;border-radius:14px;background:var(--sand);color:var(--terra);display:grid;place-items:center;font-size:1.3rem;margin-bottom:1.15rem}
+  .ga-value-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-bottom:.6rem}
+  .ga-value-card p{color:var(--muted);font-size:15px;margin:0}
+
+  .ga-cta-card{background:var(--sand);border:1px solid var(--line);border-radius:24px;padding:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+
+  /* Footer (Matched to index.html) */
+  footer{background:var(--navy);color:#e9ecf3;padding:80px 0 0;font-size:16px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand{color:#fff;margin-bottom:14px}
+  footer .brand-mark{width:36px;height:36px;font-size:18px}
+  footer h5{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);margin-bottom:16px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+  footer ul a{color:#e9ecf3;font-size:16px}
+  footer ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  footer .tagline{font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;margin-bottom:12px}
+  footer .mail{font-size:16px;color:#e9ecf3;margin-top:14px;display:block}
+  .newsletter{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:16px}
+  .newsletter input::placeholder{color:#c9cfdd}
+  .newsletter input:focus{outline:none;border-color:var(--peach)}
+  .newsletter .btn{padding:13px 22px;font-size:15px}
+  .newsletter-msg{font-size:15px;color:#fff;margin-top:10px;min-height:22px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 32px;font-size:15px;color:#c9cfdd}
+  .foot-bottom nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-bottom a:hover{color:#fff}
+
+  @media (max-width:1024px){
+    .ga-story-grid{grid-template-columns:1fr;gap:32px}
+    .ga-stats-band{grid-template-columns:1fr 1fr}
+    .ga-values-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .menu,.nav-right .register,.nav-right .btn{display:none}
+    .menu-toggle{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:24px;right:24px;background:var(--navy);padding:24px;border-radius:16px;gap:18px;box-shadow:var(--shadow)}
+    .ga-stats-band,.ga-values-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="Give-AID home">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      give<span style="font-style:italic">aid.</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="../Donation/create.html">Donate</a></li>
+      <li><a href="../Program/index.html">Programs</a></li>
+      <li><a href="index.html#help">Help Centre</a></li>
+      <li><a href="about.html" aria-current="page">About Us</a></li>
+      <li><a href="../Partner/index.html">Our Partners</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../Friend/invite.html" class="register">Register</a>
+      <a href="../Donation/create.html" class="btn btn-primary">Donate</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="ga-page">
+  <div class="ga-hero-banner">
+    <span class="eyebrow">A shared beginning</span>
+    <h1>Good work is already happening. <em>Let’s help it travel.</em></h1>
+    <p class="lead">Give-AID is a meeting place for community-led organizations and people who want to help—built around clarity, local trust, and showing up beyond a one-time gift.</p>
+  </div>
+
+  <div class="ga-story-grid">
+    <div class="ga-story-photo">
+      <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80" alt="Volunteers organizing community aid packages together">
+      <div class="ga-story-caption">The best work starts with listening.</div>
+    </div>
+    <div class="ga-story-text">
+      <span class="eyebrow">Why we built Give-AID</span>
+      <h2 class="h2 mb-3">Connecting people to the neighbors doing the work.</h2>
+      <p>Across cities and neighborhoods, small grassroots teams run reading rooms, mobile clinics, youth mentorship circles, and elder care visits. Often, the hardest part isn’t finding willing volunteers—it’s helping supporters see where their contribution goes.</p>
+      <p>Give-AID brings verified partner NGOs, clear campaign goals, and in-person community programs together in one calm, transparent space.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="../DonationCause/index.html" class="btn btn-primary">Explore causes →</a>
+        <a href="../Partner/index.html" class="btn btn-outline">Meet our partners</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ga-stats-band">
+    <div class="ga-stat">
+      <strong>$34,420</strong>
+      <span>Raised across active campaigns</span>
+    </div>
+    <div class="ga-stat">
+      <strong>48</strong>
+      <span>Community partner NGOs</span>
+    </div>
+    <div class="ga-stat">
+      <strong>1,240</strong>
+      <span>Active individual supporters</span>
+    </div>
+    <div class="ga-stat">
+      <strong>100%</strong>
+      <span>Campaign-designated giving</span>
+    </div>
+  </div>
+
+  <div class="mb-4">
+    <span class="eyebrow">How we work</span>
+    <h2 class="h2">Principles that guide every campaign.</h2>
+  </div>
+
+  <div class="ga-values-grid">
+    <div class="ga-value-card">
+      <div class="ga-value-icon"><i class="bi bi-compass"></i></div>
+      <h3>Community-led first</h3>
+      <p>Programs are shaped by local educators, health workers, and organizers who know their neighborhoods firsthand.</p>
+    </div>
+    <div class="ga-value-card">
+      <div class="ga-value-icon"><i class="bi bi-receipt-cutoff"></i></div>
+      <h3>Clear designation</h3>
+      <p>You choose the exact cause you want to back, with transparent progress bars and instant receipts for every gift.</p>
+    </div>
+    <div class="ga-value-card">
+      <div class="ga-value-icon"><i class="bi bi-people"></i></div>
+      <h3>More than money</h3>
+      <p>Giving is only one doorway. Join weekend reading mornings, health drives, or invite a friend into the circle.</p>
+    </div>
+  </div>
+
+  <div class="ga-cta-card">
+    <div>
+      <h2 class="h2 mb-2" style="font-size:32px;">Ready to support a cause?</h2>
+      <p class="text-muted mb-0">Browse active community campaigns or register to attend an upcoming event.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="../Donation/create.html" class="btn btn-primary">Donate today →</a>
+      <a href="../Program/index.html" class="btn btn-outline">View programs</a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="help">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          give<span style="font-style:italic">aid.</span>
+        </a>
+        <p class="tagline" style="margin-top:14px">When people come together, good work travels further.</p>
+        <a class="mail" href="mailto:hello@give-aid.example">hello@give-aid.example</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="../DonationCause/index.html">Find a cause</a></li>
+          <li><a href="../Program/index.html">Programs &amp; gallery</a></li>
+          <li><a href="../Partner/index.html">Partner NGOs</a></li>
+          <li><a href="about.html">About Give-AID</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get involved</h5>
+        <ul>
+          <li><a href="../Friend/invite.html">Register your interest</a></li>
+          <li><a href="index.html#help">Help Centre</a></li>
+          <li><a href="../Friend/invite.html">Invite someone by email</a></li>
+          <li><a href="../Friend/invite.html">Copy invitation link</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stay in touch</h5>
+        <form class="newsletter" id="newsletter">
+          <label for="nlEmail" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="nlEmail" placeholder="Your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <div class="newsletter-msg" id="nlMsg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Give-AID. Donations are processed securely.</span>
+      <nav>
+        <a href="../Contact/create.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('nlMsg').textContent = 'Thank you. You’re on the list.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Give-AID</title>
+<meta name="theme-color" content="#f7f5ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f5ef;
+    --sand:#efe6cf;
+    --paper:#fffdf8;
+    --ink:#1b2a47;
+    --navy:#1b2a47;
+    --terra:#c2472f;
+    --terra-hover:#a93b25;
+    --peach:#f4a68c;
+    --teal:#2f7f73;
+    --muted:#4f5668;
+    --line:#e4dccb;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(27,42,71,.08);
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s;font-family:var(--sans)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-hover);color:#fff}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  /* Header (Matched to index.html) */
+  header.site{background:var(--navy);padding:22px 0;position:relative;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:24px;color:#fff}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--terra);font-size:20px}
+  .menu{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .menu a{color:#fff;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+  .menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--peach)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-right .register{color:#fff;font-weight:600;font-size:16px}
+  .nav-right .register:hover{text-decoration:underline;text-underline-offset:4px}
+  .nav-right .btn{padding:11px 20px;font-size:15px}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* Page Content */
+  .ga-donate-page{max-width:960px;margin:2.75rem auto 4.5rem;padding:0 24px}
+  .eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--terra)}
+
+  .ga-hero-banner{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:2.5rem;box-shadow:var(--shadow);margin-bottom:2rem}
+  .ga-hero-banner h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4vw,46px);line-height:1.15;margin-bottom:10px}
+  .ga-hero-banner p.lead{color:var(--muted);font-size:18px;max-width:650px;margin:0}
+
+  .ga-form-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:2.25rem 2.5rem;box-shadow:var(--shadow);margin-bottom:1.75rem}
+  .ga-section-heading{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin-bottom:1.35rem;display:flex;align-items:center;gap:.65rem}
+  .ga-section-heading i{color:var(--terra)}
+  .ga-label{font-weight:600;font-size:14px;margin-bottom:8px;display:block;color:var(--ink)}
+  .ga-field,.ga-select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:var(--sans);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .ga-field:focus,.ga-select:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(47,127,115,.25)}
+
+  .ga-input-group{display:flex;align-items:stretch}
+  .ga-input-prefix{display:flex;align-items:center;padding:0 16px;background:var(--sand);border:1.5px solid var(--line);border-right:0;border-radius:12px 0 0 12px;font-weight:700}
+  .ga-input-group .ga-field{border-radius:0 12px 12px 0}
+
+  .ga-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .ga-chip{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+  .ga-chip:hover{border-color:var(--ink)}
+  .ga-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .ga-alert-info{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:15px;margin-bottom:1.5rem}
+  .ga-alert-info i{color:var(--teal)}
+  .ga-form-note{margin-top:1.25rem;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .ga-form-note i{color:var(--teal)}
+
+  /* Footer (Matched to index.html) */
+  footer{background:var(--navy);color:#e9ecf3;padding:80px 0 0;font-size:16px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand{color:#fff;margin-bottom:14px}
+  footer .brand-mark{width:36px;height:36px;font-size:18px}
+  footer h5{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);margin-bottom:16px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+  footer ul a{color:#e9ecf3;font-size:16px}
+  footer ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  footer .tagline{font-family:var(--serif);font-style:italic;font-size:20px;color:#fff;margin-bottom:12px}
+  footer .mail{font-size:16px;color:#e9ecf3;margin-top:14px;display:block}
+  .newsletter{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px;padding:13px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:16px}
+  .newsletter input::placeholder{color:#c9cfdd}
+  .newsletter input:focus{outline:none;border-color:var(--peach)}
+  .newsletter .btn{padding:13px 22px;font-size:15px}
+  .newsletter-msg{font-size:15px;color:#fff;margin-top:10px;min-height:22px}
+  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 32px;font-size:15px;color:#c9cfdd}
+  .foot-bottom nav{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-bottom a:hover{color:#fff}
+
+  @media (max-width:1024px){
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .menu,.nav-right .register,.nav-right .btn{display:none}
+    .menu-toggle{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:24px;right:24px;background:var(--navy);padding:24px;border-radius:16px;gap:18px;box-shadow:var(--shadow)}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="../Home/index.html" class="brand" aria-label="Give-AID home">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      give<span style="font-style:italic">aid.</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="../Home/index.html">Home</a></li>
+      <li><a href="create.html" aria-current="page">Donate</a></li>
+      <li><a href="../Program/index.html">Programs</a></li>
+      <li><a href="../Home/index.html#help">Help Centre</a></li>
+      <li><a href="../Home/about.html">About Us</a></li>
+      <li><a href="../Partner/index.html">Our Partners</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../Friend/invite.html" class="register">Register</a>
+      <a href="create.html" class="btn btn-primary">Donate</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN ============ -->
+<main class="ga-donate-page">
+  <div class="ga-hero-banner">
+    <span class="eyebrow">Support a cause</span>
+    <h1>Make a donation</h1>
+    <p class="lead">Your donation supports a specific community-led cause. Pick an amount and complete the demo checkout below.</p>
+  </div>
+
+  <form id="donateForm" action="receipt.html">
+    <div class="ga-form-card">
+      <h2 class="ga-section-heading"><i class="bi bi-heart-fill"></i> Your donation</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="causeSelect" class="ga-label">Cause</label>
+          <select id="causeSelect" class="ga-select" required>
+            <option value="">Select a cause</option>
+            <option selected>Children &amp; Education</option>
+            <option>Health &amp; Wellbeing</option>
+            <option>Disabled Persons</option>
+            <option>Women</option>
+            <option>Youth &amp; Community</option>
+            <option>Elderly</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="donationAmountInput" class="ga-label">Amount (USD)</label>
+          <div class="ga-input-group">
+            <span class="ga-input-prefix">$</span>
+            <input id="donationAmountInput" type="number" min="1" max="10000000" step="0.01" class="ga-field" value="100.00" required />
+          </div>
+          <div class="ga-chips" aria-label="Quick amount presets">
+            <button type="button" class="ga-chip" data-preset="10">$10</button>
+            <button type="button" class="ga-chip" data-preset="25">$25</button>
+            <button type="button" class="ga-chip" data-preset="50">$50</button>
+            <button type="button" class="ga-chip active" data-preset="100">$100</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="donorName" class="ga-label">Full name</label>
+          <input id="donorName" class="ga-field" value="Sana Ahmed" required />
+        </div>
+        <div class="col-md-6">
+          <label for="donorEmail" class="ga-label">Email address</label>
+          <input id="donorEmail" type="email" class="ga-field" value="sana.ahmed@example.com" required />
+        </div>
+      </div>
+    </div>
+
+    <div class="ga-form-card">
+      <h2 class="ga-section-heading"><i class="bi bi-credit-card"></i> Card details</h2>
+      <div class="ga-alert-info">
+        <i class="bi bi-shield-check me-2"></i>
+        Demo checkout: use <strong>4242 4242 4242 4242</strong>. Card details are validated, but only the brand and last four digits are stored. No real money is transferred.
+      </div>
+      <div class="row g-3">
+        <div class="col-12">
+          <label for="nameOnCard" class="ga-label">Name on card</label>
+          <input id="nameOnCard" class="ga-field" placeholder="Name as printed on the card" value="Sana Ahmed" required />
+        </div>
+        <div class="col-12">
+          <label for="cardNumberInput" class="ga-label">Card number</label>
+          <div class="ga-input-group">
+            <span class="ga-input-prefix"><i class="bi bi-credit-card-2-front"></i></span>
+            <input id="cardNumberInput" class="ga-field" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242" required />
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label for="expMonth" class="ga-label">Expiry month</label>
+          <select id="expMonth" class="ga-select">
+            <option>01</option><option>02</option><option>03</option><option>04</option>
+            <option>05</option><option>06</option><option selected>07</option><option>08</option>
+            <option>09</option><option>10</option><option>11</option><option>12</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="expYear" class="ga-label">Expiry year</label>
+          <select id="expYear" class="ga-select">
+            <option>2026</option><option>2027</option><option selected>2028</option><option>2029</option><option>2030</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="cardCvv" class="ga-label">Security code</label>
+          <input id="cardCvv" type="password" class="ga-field" inputmode="numeric" maxlength="4" placeholder="123" value="123" required />
+        </div>
+      </div>
+      <div class="ga-form-note">
+        <i class="bi bi-lock-fill"></i>
+        <span>Card details are used only to validate this demo donation. The full number and security code are never saved.</span>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <button class="btn btn-primary" type="submit" id="submitBtn">
+        Donate $100.00 →
+      </button>
+      <a href="MyDonation.html" class="btn btn-outline">My donations</a>
+    </div>
+  </form>
+
+  <p class="text-muted small mt-3">This is a demonstration payment flow. No money is transferred.</p>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="help">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="../Home/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          give<span style="font-style:italic">aid.</span>
+        </a>
+        <p class="tagline" style="margin-top:14px">When people come together, good work travels further.</p>
+        <a class="mail" href="mailto:hello@give-aid.example">hello@give-aid.example</a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="../DonationCause/index.html">Find a cause</a></li>
+          <li><a href="../Program/index.html">Programs &amp; gallery</a></li>
+          <li><a href="../Partner/index.html">Partner NGOs</a></li>
+          <li><a href="../Home/about.html">About Give-AID</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get involved</h5>
+        <ul>
+          <li><a href="../Friend/invite.html">Register your interest</a></li>
+          <li><a href="../Home/index.html#help">Help Centre</a></li>
+          <li><a href="../Friend/invite.html">Invite someone by email</a></li>
+          <li><a href="../Friend/invite.html">Copy invitation link</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Stay in touch</h5>
+        <form class="newsletter" id="newsletter">
+          <label for="nlEmail" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="nlEmail" placeholder="Your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <div class="newsletter-msg" id="nlMsg" role="status"></div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Give-AID. Donations are processed securely.</span>
+      <nav>
+        <a href="../Contact/create.html">Contact</a>
+        <a href="../Home/privacy.html">Privacy</a>
+        <a href="../Home/terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const amtInput = document.getElementById('donationAmountInput');
+  const chips = document.querySelectorAll('.ga-chip[data-preset]');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function updateBtnLabel(){
+    const val = parseFloat(amtInput.value);
+    submitBtn.textContent = val > 0 ? `Donate $${val.toFixed(2)} →` : 'Donate now →';
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      amtInput.value = parseFloat(chip.dataset.preset).toFixed(2);
+      updateBtnLabel();
+    });
+  });
+
+  amtInput.addEventListener('input', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    updateBtnLabel();
+  });
+
+  const cardInput = document.getElementById('cardNumberInput');
+  cardInput.addEventListener('input', (e) => {
+    const digits = e.target.value.replace(/\D/g, '').substring(0, 16);
+    e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('nlMsg').textContent = 'Thank you. You’re on the list.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

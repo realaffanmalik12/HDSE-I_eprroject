@@ -1,0 +1,19 @@
+@page
+@model LockoutModel
+@{
+    ViewData["Title"] = "Account locked";
+}
+<div class="account-card mx-auto text-center">
+    <p class="account-eyebrow">Account locked</p>
+    <h1 class="h2 mb-3">Too many wrong password attempts</h1>
+
+    <div class="alert alert-light border text-start" role="alert">
+        <p class="mb-2"><strong>Why:</strong> the password was entered incorrectly 5 times, so the account is locked for 15 minutes.</p>
+        <p class="mb-0"><strong>What to do:</strong> wait 15 minutes and try again. If you forgot the password, reset it now.</p>
+    </div>
+
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <a asp-page="./ForgotPassword" class="btn btn-success">Reset my password</a>
+        <a asp-page="./Login" class="btn btn-outline-secondary">Back to login</a>
+    </div>
+</div>

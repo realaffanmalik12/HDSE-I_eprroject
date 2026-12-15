@@ -1,0 +1,36 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+<div class="account-card mx-auto">
+    <p class="account-eyebrow">Welcome back</p>
+    <h1 class="h2 mb-2">Log in to Give-AID</h1>
+    <p class="text-muted mb-4">Continue supporting your community.</p>
+    <form id="account" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label">Email address</label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Input.RememberMe" class="form-check-input" />
+            <label asp-for="Input.RememberMe" class="form-check-label"></label>
+        </div>
+        <button id="login-submit" type="submit" class="btn btn-success w-100"><i class="bi bi-box-arrow-in-right"></i> Log in</button>
+    </form>
+    <div class="account-links mt-4">
+        <a asp-page="./ForgotPassword">Forgot your password?</a>
+        <a asp-page="./ResendEmailConfirmation">Resend confirmation email</a>
+        <p class="mb-0 mt-3">New to Give-AID? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

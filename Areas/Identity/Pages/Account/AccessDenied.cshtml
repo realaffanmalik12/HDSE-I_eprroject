@@ -1,0 +1,19 @@
+@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+}
+<div class="account-card mx-auto text-center">
+    <p class="account-eyebrow">Access denied</p>
+    <h1 class="h2 mb-3">You cannot open this page</h1>
+
+    <div class="alert alert-light border text-start" role="alert">
+        <p class="mb-2"><strong>Why:</strong> this page needs a different account — for example, an administrator account.</p>
+        <p class="mb-0"><strong>What to do:</strong> log in with an account that has access, or return to the home page.</p>
+    </div>
+
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-success">Back to home</a>
+        <a asp-page="./Login" class="btn btn-outline-secondary">Log in with another account</a>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<div class="account-card mx-auto text-center">
+    <p class="account-eyebrow">Account error</p>
+    <h1 class="h2 mb-3">Something went wrong</h1>
+
+    <div class="alert alert-light border text-start" role="alert">
+        <p class="mb-2"><strong>Why:</strong> the account request could not be completed.</p>
+        <p class="mb-0"><strong>What to do:</strong> try again. If it keeps happening, send the reference below to the administrator.</p>
+    </div>
+
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-success">Back to home</a>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-muted mt-4 mb-0">Reference: <code>@Model.RequestId</code></p>
+    }
+</div>

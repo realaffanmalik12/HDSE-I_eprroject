@@ -1,0 +1,13 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="account-area py-4 py-md-5">
+    <div class="container">
+        @RenderBody()
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}
